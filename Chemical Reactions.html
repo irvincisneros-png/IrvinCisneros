@@ -1,0 +1,3362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chemical Reactions — Year 10 Science</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* ====================================================================
+   Chemical Reactions — NSW Year 10 Science
+   Lab-notebook aesthetic: warm paper background, serif body, mono accents
+   ==================================================================== */
+
+:root {
+  /* Paper & ink */
+  --paper: oklch(98.5% 0.008 85);
+  --paper-2: oklch(96% 0.012 85);
+  --paper-3: oklch(93% 0.014 85);
+  --ink: oklch(22% 0.012 80);
+  --ink-2: oklch(35% 0.012 80);
+  --ink-mute: oklch(50% 0.012 80);
+  --ink-faint: oklch(70% 0.012 80);
+  --rule: oklch(86% 0.012 85);
+  --rule-2: oklch(78% 0.014 85);
+
+  /* Accent palette — same chroma, varied hue */
+  --blue: oklch(55% 0.13 240);
+  --blue-soft: oklch(92% 0.04 240);
+  --green: oklch(55% 0.13 150);
+  --amber: oklch(65% 0.14 70);
+  --red: oklch(58% 0.16 25);
+  --violet: oklch(55% 0.13 290);
+
+  /* Chapter hues */
+  --ch-61: oklch(55% 0.13 60);
+  --ch-62: oklch(55% 0.13 200);
+  --ch-63: oklch(55% 0.13 25);
+  --ch-64: oklch(55% 0.13 290);
+  --ch-65: oklch(55% 0.13 150);
+
+  /* Atom colours */
+  --atom-H-fill: oklch(96% 0.01 85);
+  --atom-O-fill: var(--red);
+
+  /* Type */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-body: var(--font-serif);
+}
+
+[data-theme="dark"] {
+  --paper: oklch(18% 0.01 80);
+  --paper-2: oklch(22% 0.012 80);
+  --paper-3: oklch(26% 0.012 80);
+  --ink: oklch(94% 0.01 85);
+  --ink-2: oklch(82% 0.012 85);
+  --ink-mute: oklch(65% 0.012 85);
+  --ink-faint: oklch(45% 0.012 85);
+  --rule: oklch(32% 0.012 85);
+  --rule-2: oklch(40% 0.014 85);
+  --blue-soft: oklch(30% 0.06 240);
+  --atom-H-fill: oklch(28% 0.012 80);
+}
+
+[data-font="sans"] {
+  --font-body: var(--font-sans);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* ============== Sidebar ============== */
+.sidebar {
+  background: var(--paper-2);
+  border-right: 1px solid var(--rule);
+  padding: 24px 18px;
+  overflow-y: auto;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.sidebar-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.sidebar-subtitle {
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 2px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--rule);
+  border-radius: 2px;
+  margin: 16px 0 6px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+.progress-label {
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  margin-bottom: 18px;
+}
+
+.nav-section { margin-top: 18px; }
+.nav-chapter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-radius: 4px;
+}
+.nav-chapter:hover { background: var(--paper-3); }
+.nav-chapter-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.nav-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 16px;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  margin: 1px 0;
+}
+.nav-sub:hover { background: var(--paper-3); color: var(--ink); }
+.nav-sub.active {
+  background: var(--paper-3);
+  color: var(--ink);
+  border-left-color: var(--blue);
+  font-weight: 500;
+}
+.nav-sub-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  min-width: 28px;
+}
+.check {
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-2);
+  flex-shrink: 0;
+}
+.check.done {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 2px var(--paper-2);
+}
+
+/* ============== Content ============== */
+.content {
+  padding: 56px 64px 80px;
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.home-hero {
+  border-top: 4px solid var(--ink);
+  padding-top: 24px;
+  margin-bottom: 36px;
+}
+.home-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.home-title {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  font-weight: 600;
+  margin: 8px 0 6px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.home-lede {
+  font-size: 1.15rem;
+  color: var(--ink-2);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h3 { font-size: 1.25rem; margin: 30px 0 8px; font-weight: 600; }
+h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+
+p { text-wrap: pretty; margin: 0 0 12px; }
+strong { color: var(--ink); font-weight: 600; }
+em { color: var(--ink-2); }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+
+/* ============== Chapter header ============== */
+.chapter-header {
+  border-top: 4px solid var(--chapter-hue, var(--ink));
+  padding-top: 22px;
+  margin-bottom: 32px;
+}
+.chapter-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--chapter-hue, var(--ink-mute));
+}
+.chapter-title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin: 6px 0 8px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.chapter-intro {
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+/* Section heads */
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  margin: 4px 0 18px;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* ============== Chapter cards (home) ============== */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.chapter-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--chapter-hue, var(--ink));
+  padding: 18px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+.chapter-card:hover {
+  background: var(--paper-3);
+  transform: translateY(-1px);
+}
+.chapter-card .num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+.chapter-card .title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 6px 0;
+  line-height: 1.2;
+}
+.chapter-card .desc {
+  font-size: 0.92rem;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+  text-wrap: pretty;
+}
+.chapter-card .meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ============== Tables ============== */
+table.notebook {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  margin: 10px 0 18px;
+}
+table.notebook th {
+  background: var(--paper-3);
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule-2);
+}
+table.notebook td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+table.notebook tr:last-child td { border-bottom: none; }
+.mono, table.notebook .mono { font-family: var(--font-mono); }
+
+/* ============== Equation ============== */
+.eq, .eq-block {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+.eq-block {
+  background: var(--paper-2);
+  border-left: 3px solid var(--blue);
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 1.05rem;
+  border-radius: 0 4px 4px 0;
+  overflow-x: auto;
+}
+
+/* ============== Callouts ============== */
+.callout {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink-mute);
+  padding: 14px 16px;
+  margin: 16px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.95rem;
+}
+.callout h4 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.callout.key { border-left-color: var(--violet); }
+.callout.key h4 { color: var(--violet); }
+.callout.exp { border-left-color: var(--green); }
+.callout.exp h4 { color: var(--green); }
+.callout.warn { border-left-color: var(--red); }
+.callout.warn h4 { color: var(--red); }
+.callout.note { border-left-color: var(--blue); }
+.callout.note h4 { color: var(--blue); }
+
+/* ============== Fact cards ============== */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.fact-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  padding: 12px 14px;
+  border-radius: 4px;
+}
+.fact-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+.fact-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* ============== Buttons ============== */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.12s, border-color 0.12s;
+}
+.btn:hover:not(:disabled) { background: var(--paper-3); border-color: var(--ink-mute); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn.primary:hover:not(:disabled) { background: var(--ink-2); border-color: var(--ink-2); }
+.btn.ghost { background: transparent; border-color: var(--rule-2); }
+.btn.small { font-size: 0.78rem; padding: 4px 9px; }
+
+/* Segmented */
+.seg {
+  display: inline-flex;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.seg button {
+  background: transparent;
+  border: none;
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--ink-2);
+  border-right: 1px solid var(--rule);
+}
+.seg button:last-child { border-right: none; }
+.seg button.active { background: var(--ink); color: var(--paper); }
+
+/* Inputs */
+input[type="text"], input[type="number"] {
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+}
+
+/* Layout helpers */
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.hstack { display: flex; align-items: center; gap: 8px; }
+.muted { color: var(--ink-mute); }
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 1px 6px;
+  background: var(--paper-3);
+  border: 1px solid var(--rule-2);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+/* ============== Interactive blocks ============== */
+.interactive {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 22px 0;
+  position: relative;
+}
+.interactive-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule);
+}
+.interactive-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.interactive-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+/* ============== Quiz ============== */
+.quiz { font-family: var(--font-sans); }
+.quiz-q {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.quiz-q:last-of-type { border-bottom: none; }
+.q-text {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.q-num {
+  font-family: var(--font-mono);
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+.quiz-options { display: grid; gap: 6px; }
+.quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.1s, border-color 0.1s;
+}
+.quiz-opt:hover { background: var(--paper-3); }
+.quiz-opt .marker {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--rule-2);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.quiz-opt.selected .marker {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 3px var(--paper);
+}
+.quiz-opt.correct {
+  background: oklch(95% 0.05 150);
+  border-color: var(--green);
+}
+.quiz-opt.correct .marker { background: var(--green); border-color: var(--green); }
+.quiz-opt.wrong {
+  background: oklch(95% 0.05 25);
+  border-color: var(--red);
+}
+.quiz-opt.wrong .marker { background: var(--red); border-color: var(--red); }
+[data-theme="dark"] .quiz-opt.correct { background: oklch(28% 0.05 150); }
+[data-theme="dark"] .quiz-opt.wrong { background: oklch(28% 0.05 25); }
+
+.quiz-feedback {
+  font-size: 0.86rem;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--paper-3);
+  color: var(--ink-2);
+}
+.quiz-feedback.correct { color: var(--green); }
+.quiz-feedback.wrong { color: var(--red); }
+
+.quiz-score {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+/* ============== Section footer ============== */
+.section-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.mark-complete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.mark-complete .box {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--rule-2);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.mark-complete.done { color: var(--green); }
+.mark-complete.done .box {
+  background: var(--green);
+  border-color: var(--green);
+  position: relative;
+}
+.mark-complete.done .box::after {
+  content: '✓';
+  position: absolute;
+  top: -2px; left: 2px;
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 14px;
+}
+.next-prev { display: flex; gap: 8px; }
+
+/* ============== Atoms / molecules ============== */
+.atom-H { fill: var(--atom-H-fill); stroke: var(--ink-2); }
+.atom-O { fill: var(--red); stroke: var(--ink); }
+.atom-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: white;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Half-life atoms */
+.atom-dot {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--violet);
+  transition: background 0.4s, opacity 0.4s;
+}
+.atom-dot.decayed {
+  background: var(--rule);
+  opacity: 0.4;
+}
+
+/* ============== Flashcards (glossary) ============== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.flash-card {
+  perspective: 1000px;
+  height: 160px;
+  cursor: pointer;
+}
+.flash-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-face {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+}
+.flash-face.back {
+  transform: rotateY(180deg);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.flash-term {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+.flash-def {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--paper);
+}
+.flash-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  margin-top: 8px;
+}
+.flash-face.back .flash-hint { color: var(--ink-faint); opacity: 0.7; }
+
+/* ============== Tweaks panel ============== */
+.tweaks-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  font-family: var(--font-sans);
+  z-index: 1000;
+  width: 240px;
+}
+.tweaks-panel h4 {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+.tweak-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+/* ============== Print ============== */
+@media print {
+  .sidebar, .tweaks-panel, .section-footer, .interactive-head .interactive-badge { display: none !important; }
+  .app { display: block; }
+  .content { padding: 0; max-width: none; }
+  body { background: white; color: black; font-size: 11pt; }
+  .interactive { break-inside: avoid; border: 1px solid #ccc; }
+  .quiz-feedback { display: none; }
+}
+
+/* ============== Mobile ============== */
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: relative;
+    height: auto;
+    max-height: 240px;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .content { padding: 32px 20px 64px; }
+  .home-title { font-size: 2.4rem; }
+  .chapter-title { font-size: 1.8rem; }
+}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="application/json" id="tweak-defaults">
+/*EDITMODE-BEGIN*/{
+  "theme": "light",
+  "font": "serif"
+}/*EDITMODE-END*/
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+
+<script type="text/babel" data-presets="env,react">
+/* global React */
+// Navigation tree for the whole course
+const COURSE = {
+  title: "Chemical Reactions",
+  subtitle: "NSW Year 10 Science",
+  chapters: [
+    {
+      id: "6.1",
+      num: "6.1",
+      title: "Law of Conservation of Mass",
+      hue: "var(--ch-61)",
+      blurb: "Mass is never created or destroyed — atoms are simply rearranged.",
+      sections: [
+        { id: "6.1.1", title: "The law of conservation of mass" },
+        { id: "6.1.2", title: "Practical: demonstrate conservation of mass" },
+        { id: "6.1.3", title: "Mass conservation in closed systems" },
+      ],
+    },
+    {
+      id: "6.2",
+      num: "6.2",
+      title: "Chemical Reactions",
+      hue: "var(--ch-62)",
+      blurb: "Naming compounds, balancing equations, and classifying reactions.",
+      sections: [
+        { id: "6.2.1", title: "IUPAC naming & chemical formulae" },
+        { id: "6.2.2", title: "Representing and balancing equations" },
+        { id: "6.2.3", title: "Modelling atoms in reactions" },
+        { id: "6.2.4", title: "Synthesis, decomposition, displacement, neutralisation" },
+        { id: "6.2.5", title: "pH and common substances" },
+        { id: "6.2.6", title: "Tracking pH during neutralisation" },
+      ],
+    },
+    {
+      id: "6.3",
+      num: "6.3",
+      title: "Rate of Chemical Reactions",
+      hue: "var(--ch-63)",
+      blurb: "Concentration, surface area, temperature and catalysts.",
+      sections: [
+        { id: "6.3.1", title: "Factors affecting reaction rate" },
+        { id: "6.3.2", title: "Designing a scientific investigation" },
+      ],
+    },
+    {
+      id: "6.4",
+      num: "6.4",
+      title: "Nuclear Reactions",
+      hue: "var(--ch-64)",
+      blurb: "From the Big Bang to half-lives and fission/fusion.",
+      sections: [
+        { id: "6.4.1", title: "Formation of the first elements" },
+        { id: "6.4.2", title: "Conditions for nuclear instability" },
+        { id: "6.4.3", title: "Alpha and beta nuclear reactions" },
+        { id: "6.4.4", title: "Half-life" },
+        { id: "6.4.5", title: "Radioisotopes in society" },
+        { id: "6.4.6", title: "Fission and fusion" },
+        { id: "6.4.7", title: "Environmental impact of nuclear reactions" },
+      ],
+    },
+    {
+      id: "6.5",
+      num: "6.5",
+      title: "Reactions in Context",
+      hue: "var(--ch-65)",
+      blurb: "Industrial applications of chemical and nuclear reactions.",
+      sections: [
+        { id: "6.5.1", title: "Industrial reactions case study" },
+      ],
+    },
+  ],
+};
+
+// flat list for next/prev
+const FLAT_SECTIONS = (() => {
+  const arr = [];
+  COURSE.chapters.forEach(ch => {
+    ch.sections.forEach(s => arr.push({ ...s, chapterId: ch.id, hue: ch.hue }));
+  });
+  return arr;
+})();
+
+// Glossary terms
+const GLOSSARY = [
+  { term: "Law of conservation of mass", def: "Mass cannot be created or destroyed in a chemical reaction. Total mass of reactants equals total mass of products." },
+  { term: "Reactants", def: "The substances that take part in (react) at the start of a chemical reaction." },
+  { term: "Products", def: "The new substances formed during a chemical reaction." },
+  { term: "Closed system", def: "An environment in which no matter can enter or leave. All reactants and products remain inside." },
+  { term: "Open system", def: "An environment where matter (usually gas) can enter or leave, so mass can appear to change." },
+  { term: "IUPAC", def: "International Union of Pure and Applied Chemistry — sets the standard rules for naming chemicals." },
+  { term: "Ionic compound", def: "A compound formed between a metal and a non-metal, held together by electrostatic attraction between oppositely charged ions." },
+  { term: "Covalent compound", def: "A compound formed between two or more non-metals, held together by shared pairs of electrons." },
+  { term: "Synthesis reaction", def: "Two or more reactants combine to form a single product. A + B → AB." },
+  { term: "Decomposition reaction", def: "A single compound breaks down into two or more simpler substances. AB → A + B." },
+  { term: "Displacement reaction", def: "A more reactive element takes the place of a less reactive one in a compound. A + BC → AC + B." },
+  { term: "Neutralisation", def: "An acid reacts with a base to form a salt and water. acid + base → salt + water." },
+  { term: "pH", def: "A measure of acidity based on hydrogen-ion concentration. Scale runs 0–14; 7 is neutral." },
+  { term: "Titration curve", def: "A graph of pH versus volume of base added to an acid (or vice versa), showing a sharp change near the equivalence point." },
+  { term: "Rate of reaction", def: "How quickly reactants are turned into products per unit time." },
+  { term: "Collision theory", def: "Reactions happen when particles collide with enough energy (activation energy) and correct orientation." },
+  { term: "Catalyst", def: "A substance that speeds up a reaction without being consumed, by lowering the activation energy." },
+  { term: "Activation energy", def: "The minimum energy required for a collision between particles to result in a reaction." },
+  { term: "Isotope", def: "Atoms of the same element (same protons) that have different numbers of neutrons." },
+  { term: "Alpha particle (α)", def: "A helium nucleus — 2 protons + 2 neutrons — emitted during alpha decay." },
+  { term: "Beta particle (β)", def: "A high-energy electron ejected when a neutron converts into a proton in the nucleus." },
+  { term: "Gamma ray (γ)", def: "High-energy electromagnetic radiation, often emitted alongside alpha or beta decay." },
+  { term: "Half-life", def: "The time taken for half of the radioactive atoms in a sample to decay." },
+  { term: "Nuclear fission", def: "The splitting of a large, unstable nucleus into smaller nuclei, releasing energy." },
+  { term: "Nuclear fusion", def: "The joining of two small nuclei into a larger one, releasing a very large amount of energy." },
+  { term: "Big Bang nucleosynthesis", def: "The formation of the nuclei of the first elements (mostly H and He) within minutes of the Big Bang." },
+  { term: "Radioisotope", def: "An isotope with an unstable nucleus that emits radiation as it decays." },
+];
+
+Object.assign(window, { COURSE, FLAT_SECTIONS, GLOSSARY });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React */
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
+
+// Progress hook — backed by localStorage
+function useProgress() {
+  const [done, setDone] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cr-progress') || '{}');
+    } catch (e) { return {}; }
+  });
+  const toggle = useCallback((id) => {
+    setDone(prev => {
+      const next = { ...prev, [id]: !prev[id] };
+      localStorage.setItem('cr-progress', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+  const mark = useCallback((id, val = true) => {
+    setDone(prev => {
+      if (!!prev[id] === !!val) return prev;
+      const next = { ...prev, [id]: val };
+      localStorage.setItem('cr-progress', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+  return { done, toggle, mark };
+}
+
+// Quiz score persistence
+function useQuizScores() {
+  const [scores, setScores] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('cr-quiz') || '{}'); }
+    catch (e) { return {}; }
+  });
+  const setScore = useCallback((sectionId, score) => {
+    setScores(prev => {
+      const next = { ...prev, [sectionId]: score };
+      localStorage.setItem('cr-quiz', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+  return [scores, setScore];
+}
+
+// Hash router
+function useRoute() {
+  const [route, setRoute] = useState(() => window.location.hash.slice(1) || 'home');
+  useEffect(() => {
+    const handler = () => setRoute(window.location.hash.slice(1) || 'home');
+    window.addEventListener('hashchange', handler);
+    return () => window.removeEventListener('hashchange', handler);
+  }, []);
+  const nav = useCallback((id) => { window.location.hash = id; window.scrollTo(0, 0); }, []);
+  return [route, nav];
+}
+
+// Sidebar
+function Sidebar({ route, nav, done }) {
+  const total = FLAT_SECTIONS.length;
+  const completed = FLAT_SECTIONS.filter(s => done[s.id]).length;
+  const pct = total ? Math.round((completed / total) * 100) : 0;
+
+  return (
+    <aside className="sidebar">
+      <div onClick={() => nav('home')} style={{ cursor: 'pointer' }}>
+        <div className="sidebar-title">Chemical Reactions</div>
+        <div className="sidebar-subtitle">NSW Year 10 Science</div>
+      </div>
+
+      <div className="progress-bar"><div className="progress-fill" style={{ width: pct + '%' }} /></div>
+      <div className="progress-label">{completed} of {total} sections complete · {pct}%</div>
+
+      <div className="nav-section">
+        <div className={"nav-sub" + (route === 'home' ? ' active' : '')}
+             onClick={() => nav('home')}>
+          <span className="nav-sub-num">▸</span>Home
+        </div>
+        <div className={"nav-sub" + (route === 'glossary' ? ' active' : '')}
+             onClick={() => nav('glossary')}>
+          <span className="nav-sub-num">▸</span>Glossary & Flashcards
+        </div>
+      </div>
+
+      {COURSE.chapters.map(ch => (
+        <div className="nav-section" key={ch.id}>
+          <div className="nav-chapter" onClick={() => nav(ch.id)} style={{ '--c': ch.hue }}>
+            <span className="nav-chapter-num" style={{ color: ch.hue }}>{ch.num}</span>
+            <span>{ch.title}</span>
+          </div>
+          {ch.sections.map(s => (
+            <div key={s.id}
+                 className={"nav-sub" + (route === s.id ? ' active' : '')}
+                 onClick={() => nav(s.id)}>
+              <span className="nav-sub-num">{s.id}</span>
+              <span>{s.title}</span>
+              <span className={"check" + (done[s.id] ? ' done' : '')} />
+            </div>
+          ))}
+        </div>
+      ))}
+    </aside>
+  );
+}
+
+// Callout
+function Callout({ type = 'note', title, children }) {
+  return (
+    <div className={`callout ${type}`}>
+      {title && <h4>{title}</h4>}
+      {children}
+    </div>
+  );
+}
+
+// Chapter header
+function ChapterHeader({ chapter }) {
+  return (
+    <div className="chapter-header" style={{ '--chapter-hue': chapter.hue, borderTopColor: chapter.hue }}>
+      <div className="chapter-eyebrow" style={{ color: chapter.hue }}>Chapter {chapter.num}</div>
+      <h1 className="chapter-title">{chapter.title}</h1>
+      <p className="chapter-intro">{chapter.blurb}</p>
+    </div>
+  );
+}
+
+// Section heading
+function SectionHead({ id, title }) {
+  return (
+    <>
+      <span className="section-num">§ {id}</span>
+      <h2 className="section-title">{title}</h2>
+    </>
+  );
+}
+
+// Interactive wrapper
+function Interactive({ title, badge = 'Interactive', children }) {
+  return (
+    <div className="interactive">
+      <div className="interactive-head">
+        <span className="interactive-title">{title}</span>
+        <span className="interactive-badge">{badge}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// Section footer — mark complete + prev/next
+function SectionFooter({ sectionId, done, toggle, nav }) {
+  const idx = FLAT_SECTIONS.findIndex(s => s.id === sectionId);
+  const prev = FLAT_SECTIONS[idx - 1];
+  const next = FLAT_SECTIONS[idx + 1];
+  const complete = !!done[sectionId];
+  return (
+    <div className="section-footer">
+      <div className={"mark-complete" + (complete ? ' done' : '')}
+           onClick={() => toggle(sectionId)}>
+        <span className="box" />
+        <span>{complete ? 'Completed' : 'Mark as complete'}</span>
+      </div>
+      <div className="next-prev">
+        {prev && <button className="btn ghost" onClick={() => nav(prev.id)}>← {prev.id}</button>}
+        {next && <button className="btn primary" onClick={() => nav(next.id)}>{next.id} →</button>}
+      </div>
+    </div>
+  );
+}
+
+// Equation display component, supports sub/sup
+function Eq({ children, block }) {
+  // Very simple parser: _2 = subscript 2, ^+ = superscript; you pass pre-baked strings mostly
+  const Tag = block ? 'div' : 'span';
+  return <Tag className={block ? 'eq-block' : 'eq'}>{children}</Tag>;
+}
+
+// Fact card
+function FactCard({ label, value }) {
+  return (
+    <div className="fact-card">
+      <div className="fact-label">{label}</div>
+      <div className="fact-value">{value}</div>
+    </div>
+  );
+}
+
+// Tweaks panel
+function TweaksPanel({ tweaks, setTweaks }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const listener = (e) => {
+      if (e.data?.type === '__activate_edit_mode') setVisible(true);
+      if (e.data?.type === '__deactivate_edit_mode') setVisible(false);
+    };
+    window.addEventListener('message', listener);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', listener);
+  }, []);
+
+  const update = (key, val) => {
+    const next = { ...tweaks, [key]: val };
+    setTweaks(next);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [key]: val } }, '*');
+  };
+
+  if (!visible) return null;
+
+  return (
+    <div className="tweaks-panel">
+      <h4>Tweaks</h4>
+      <div className="tweak-row">
+        <span>Theme</span>
+        <div className="seg">
+          <button className={tweaks.theme === 'light' ? 'active' : ''} onClick={() => update('theme', 'light')}>Light</button>
+          <button className={tweaks.theme === 'dark' ? 'active' : ''} onClick={() => update('theme', 'dark')}>Dark</button>
+        </div>
+      </div>
+      <div className="tweak-row">
+        <span>Body font</span>
+        <div className="seg">
+          <button className={tweaks.font === 'serif' ? 'active' : ''} onClick={() => update('font', 'serif')}>Serif</button>
+          <button className={tweaks.font === 'sans' ? 'active' : ''} onClick={() => update('font', 'sans')}>Sans</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, {
+  useProgress, useQuizScores, useRoute,
+  Sidebar, Callout, ChapterHeader, SectionHead, Interactive, SectionFooter,
+  Eq, FactCard, TweaksPanel,
+});
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, useState */
+// Quiz — multiple choice, with instant feedback
+
+function Quiz({ sectionId, questions, setScores, scores }) {
+  const [answers, setAnswers] = useState({});
+  const [checked, setChecked] = useState(false);
+
+  const pick = (qi, oi) => {
+    if (checked) return;
+    setAnswers(a => ({ ...a, [qi]: oi }));
+  };
+
+  const check = () => {
+    setChecked(true);
+    const correct = questions.filter((q, i) => answers[i] === q.correct).length;
+    setScores(sectionId, { correct, total: questions.length });
+  };
+
+  const reset = () => {
+    setAnswers({});
+    setChecked(false);
+  };
+
+  const correctCount = questions.filter((q, i) => answers[i] === q.correct).length;
+  const allAnswered = questions.every((_, i) => answers[i] !== undefined);
+
+  return (
+    <div className="interactive">
+      <div className="interactive-head">
+        <span className="interactive-title">Comprehension check · {questions.length} questions</span>
+        <span className="interactive-badge">Quiz</span>
+      </div>
+      <div className="quiz">
+        {questions.map((q, qi) => {
+          const ans = answers[qi];
+          return (
+            <div key={qi} className="quiz-q">
+              <div className="q-text">
+                <span className="q-num">{qi + 1}.</span>
+                <span>{q.q}</span>
+              </div>
+              <div className="quiz-options">
+                {q.options.map((opt, oi) => {
+                  let cls = 'quiz-opt';
+                  if (!checked && ans === oi) cls += ' selected';
+                  if (checked) {
+                    if (oi === q.correct) cls += ' correct';
+                    else if (ans === oi) cls += ' wrong';
+                  }
+                  return (
+                    <div key={oi} className={cls} onClick={() => pick(qi, oi)}>
+                      <span className="marker" />
+                      <span>{opt}</span>
+                    </div>
+                  );
+                })}
+              </div>
+              {checked && (
+                <div className={"quiz-feedback " + (ans === q.correct ? 'correct' : 'wrong')}>
+                  {ans === q.correct ? '✓ Correct. ' : '✗ Not quite. '}
+                  {q.explain}
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        <div className="row" style={{ marginTop: 14, justifyContent: 'space-between' }}>
+          <div className="quiz-score">
+            {checked
+              ? <>You scored <strong>{correctCount}/{questions.length}</strong></>
+              : <>{Object.keys(answers).length}/{questions.length} answered</>}
+          </div>
+          <div className="row">
+            {checked
+              ? <button className="btn" onClick={reset}>Try again</button>
+              : <button className="btn primary" disabled={!allAnswered} onClick={check}>Check answers</button>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Quiz });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React */
+// Interactive: Mass-conservation balance
+// Shows a sealed flask, user can choose between open/closed, drop reactants, see mass
+const { useState: useS1, useEffect: useE1, useRef: useR1 } = React;
+
+function MassBalance() {
+  const [mode, setMode] = useS1('closed'); // closed | open
+  const [phase, setPhase] = useS1('setup'); // setup | mixed | finished
+  const mH = 10.0; // NaHCO3 (baking soda) mass g
+  const mV = 50.0; // vinegar mass g
+  const flaskMass = 150.0;
+  const lostToGas = 5.2; // CO2 escapes in open system
+
+  const totalBefore = flaskMass + mH + mV;
+  const totalAfter = mode === 'open' ? totalBefore - lostToGas : totalBefore;
+
+  const reset = () => setPhase('setup');
+  const start = () => {
+    setPhase('mixed');
+    setTimeout(() => setPhase('finished'), 1800);
+  };
+
+  // Bubble animation
+  const bubbles = Array.from({ length: 18 }, (_, i) => i);
+
+  return (
+    <Interactive title="Conservation of mass — open vs closed system">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }}>
+        <div>
+          <div className="seg" style={{ marginBottom: 14 }}>
+            <button className={mode === 'closed' ? 'active' : ''} onClick={() => { setMode('closed'); reset(); }}>Closed (sealed)</button>
+            <button className={mode === 'open' ? 'active' : ''} onClick={() => { setMode('open'); reset(); }}>Open (uncapped)</button>
+          </div>
+
+          <svg viewBox="0 0 200 220" style={{ width: '100%', maxWidth: 260, display: 'block', margin: '0 auto' }}>
+            {/* flask neck */}
+            <rect x="88" y="20" width="24" height="32" fill="var(--paper)" stroke="var(--ink-2)" strokeWidth="1.5" />
+            {/* stopper (closed only) */}
+            {mode === 'closed' && <rect x="82" y="14" width="36" height="12" rx="2" fill="var(--amber)" stroke="var(--ink-2)" strokeWidth="1.2" />}
+            {/* flask body */}
+            <path d="M 88 52 L 88 100 L 50 190 Q 50 200 60 200 L 140 200 Q 150 200 150 190 L 112 100 L 112 52 Z"
+                  fill="var(--paper)" stroke="var(--ink-2)" strokeWidth="1.5" />
+            {/* liquid */}
+            <path d="M 68 155 L 65 190 Q 65 196 71 196 L 129 196 Q 135 196 135 190 L 132 155 Z"
+                  fill={phase === 'setup' ? 'oklch(85% 0.04 85)' : 'oklch(80% 0.06 70)'} opacity="0.7" />
+            {/* baking soda powder */}
+            {phase === 'setup' && (
+              <g>
+                <ellipse cx="100" cy="170" rx="16" ry="3" fill="oklch(94% 0.01 85)" />
+                <circle cx="94" cy="168" r="1.5" fill="oklch(80% 0.01 85)" />
+                <circle cx="104" cy="169" r="1.2" fill="oklch(80% 0.01 85)" />
+                <circle cx="100" cy="167" r="1" fill="oklch(80% 0.01 85)" />
+              </g>
+            )}
+            {/* bubbles */}
+            {phase !== 'setup' && bubbles.map(i => {
+              const x = 65 + (i * 37 % 65);
+              const delay = i * 0.1;
+              return (
+                <circle key={i} cx={x} cy="180" r={1.5 + (i % 3)} fill="white" opacity="0.8">
+                  <animate attributeName="cy" from="185" to="140" dur="1.2s" begin={`${delay}s`} repeatCount="indefinite" />
+                  <animate attributeName="opacity" from="0.8" to="0" dur="1.2s" begin={`${delay}s`} repeatCount="indefinite" />
+                </circle>
+              );
+            })}
+            {/* escaping gas in open mode */}
+            {mode === 'open' && phase !== 'setup' && bubbles.slice(0, 8).map(i => {
+              const x = 90 + (i * 13 % 24);
+              const delay = i * 0.25;
+              return (
+                <circle key={"e"+i} cx={x} cy="40" r="2" fill="var(--ink-faint)" opacity="0.5">
+                  <animate attributeName="cy" from="50" to="0" dur="2s" begin={`${delay}s`} repeatCount="indefinite" />
+                  <animate attributeName="opacity" from="0.6" to="0" dur="2s" begin={`${delay}s`} repeatCount="indefinite" />
+                </circle>
+              );
+            })}
+            {/* balance */}
+            <line x1="10" y1="210" x2="190" y2="210" stroke="var(--ink-2)" strokeWidth="1.5" />
+            <rect x="30" y="204" width="140" height="4" fill="var(--ink-2)" />
+          </svg>
+        </div>
+
+        <div>
+          <h4 style={{ marginTop: 0 }}>Reaction</h4>
+          <div className="eq-block" style={{ fontSize: '0.92em', marginTop: 4 }}>
+            NaHCO₃(s) + CH₃COOH(aq) → NaCH₃COO(aq) + H₂O(l) + CO₂(g)
+          </div>
+          <p style={{ fontSize: '0.9rem', marginTop: 10 }}>
+            Baking soda + vinegar produces carbon dioxide gas. Whether mass changes depends on whether the CO₂ can escape.
+          </p>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 }}>
+            <FactCard label="Mass before" value={totalBefore.toFixed(1) + " g"} />
+            <FactCard label="Mass after"
+              value={phase === 'finished' ? totalAfter.toFixed(1) + " g" : "—"} />
+          </div>
+
+          {phase === 'finished' && (
+            <div className="callout" style={{ marginTop: 14 }}>
+              <strong style={{ color: mode === 'closed' ? 'var(--green)' : 'var(--red)' }}>
+                {mode === 'closed' ? 'Mass unchanged ✓' : `Mass decreased by ${lostToGas} g`}
+              </strong>
+              <div style={{ fontSize: '0.88rem', marginTop: 6 }}>
+                {mode === 'closed'
+                  ? "CO₂ stays trapped inside the sealed flask, so every atom is still on the balance. Mass is conserved."
+                  : "CO₂ escaped into the atmosphere. Mass is still conserved if we could weigh the gas — but the balance only sees what's left."}
+              </div>
+            </div>
+          )}
+
+          <div className="row" style={{ marginTop: 16 }}>
+            {phase === 'setup'
+              ? <button className="btn primary" onClick={start}>Mix reactants</button>
+              : <button className="btn" onClick={reset}>Reset</button>}
+          </div>
+        </div>
+      </div>
+    </Interactive>
+  );
+}
+
+Object.assign(window, { MassBalance });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React */
+const { useState: useS2, useEffect: useE2, useMemo: useM2, useRef: useR2 } = React;
+
+// =============== Equation Balancer ===============
+function EquationBalancer() {
+  const equations = [
+    { id: 'h2o', reactants: [{ formula: 'H₂', atoms: { H: 2 } }, { formula: 'O₂', atoms: { O: 2 } }], products: [{ formula: 'H₂O', atoms: { H: 2, O: 1 } }], answer: [2, 1, 2] },
+    { id: 'nacl', reactants: [{ formula: 'Na', atoms: { Na: 1 } }, { formula: 'Cl₂', atoms: { Cl: 2 } }], products: [{ formula: 'NaCl', atoms: { Na: 1, Cl: 1 } }], answer: [2, 1, 2] },
+    { id: 'mgo', reactants: [{ formula: 'Mg', atoms: { Mg: 1 } }, { formula: 'O₂', atoms: { O: 2 } }], products: [{ formula: 'MgO', atoms: { Mg: 1, O: 1 } }], answer: [2, 1, 2] },
+    { id: 'methane', reactants: [{ formula: 'CH₄', atoms: { C: 1, H: 4 } }, { formula: 'O₂', atoms: { O: 2 } }], products: [{ formula: 'CO₂', atoms: { C: 1, O: 2 } }, { formula: 'H₂O', atoms: { H: 2, O: 1 } }], answer: [1, 2, 1, 2] },
+    { id: 'alhcl', reactants: [{ formula: 'Al', atoms: { Al: 1 } }, { formula: 'HCl', atoms: { H: 1, Cl: 1 } }], products: [{ formula: 'AlCl₃', atoms: { Al: 1, Cl: 3 } }, { formula: 'H₂', atoms: { H: 2 } }], answer: [2, 6, 2, 3] },
+  ];
+  const [qi, setQi] = useS2(0);
+  const eq = equations[qi];
+  const totalTerms = eq.reactants.length + eq.products.length;
+  const [coeffs, setCoeffs] = useS2(() => Array(totalTerms).fill(1));
+  useE2(() => { setCoeffs(Array(totalTerms).fill(1)); }, [qi]);
+
+  const tally = (terms, startOffset) => {
+    const counts = {};
+    terms.forEach((t, i) => {
+      const c = coeffs[startOffset + i];
+      Object.entries(t.atoms).forEach(([el, n]) => {
+        counts[el] = (counts[el] || 0) + c * n;
+      });
+    });
+    return counts;
+  };
+  const rCounts = tally(eq.reactants, 0);
+  const pCounts = tally(eq.products, eq.reactants.length);
+  const allElements = Array.from(new Set([...Object.keys(rCounts), ...Object.keys(pCounts)]));
+
+  const balanced = allElements.every(el => (rCounts[el] || 0) === (pCounts[el] || 0));
+  const correctAnswer = coeffs.join(',') === eq.answer.join(',');
+
+  const adj = (i, delta) => {
+    setCoeffs(c => {
+      const n = [...c];
+      n[i] = Math.max(1, Math.min(10, n[i] + delta));
+      return n;
+    });
+  };
+
+  const renderTerm = (term, idx) => (
+    <span key={idx} style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+      <button className="btn small" style={{ padding: '2px 6px', minWidth: 26, fontFamily: 'var(--font-mono)', background: coeffs[idx] > 1 ? 'var(--blue-soft)' : 'var(--paper)' }}
+              onClick={() => adj(idx, 1)}
+              onContextMenu={(e) => { e.preventDefault(); adj(idx, -1); }}>
+        {coeffs[idx]}
+      </button>
+      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1em' }}>{term.formula}</span>
+    </span>
+  );
+
+  return (
+    <Interactive title="Equation balancer — click coefficients">
+      <div className="row" style={{ marginBottom: 16, gap: 6, flexWrap: 'wrap' }}>
+        {equations.map((e, i) => (
+          <button key={e.id} className={"btn small " + (i === qi ? 'primary' : '')} onClick={() => setQi(i)}>
+            {e.id}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ padding: '20px 10px', background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 6, textAlign: 'center' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          {eq.reactants.map((t, i) => (
+            <React.Fragment key={i}>
+              {renderTerm(t, i)}
+              {i < eq.reactants.length - 1 && <span style={{ fontFamily: 'var(--font-mono)' }}>+</span>}
+            </React.Fragment>
+          ))}
+          <span style={{ fontSize: '1.3em', color: 'var(--ink-mute)' }}>→</span>
+          {eq.products.map((t, i) => (
+            <React.Fragment key={i}>
+              {renderTerm(t, eq.reactants.length + i)}
+              {i < eq.products.length - 1 && <span style={{ fontFamily: 'var(--font-mono)' }}>+</span>}
+            </React.Fragment>
+          ))}
+        </div>
+        <div style={{ fontSize: '0.75rem', color: 'var(--ink-mute)', marginTop: 10, fontFamily: 'var(--font-sans)' }}>
+          Left-click to increase · Right-click to decrease
+        </div>
+      </div>
+
+      <table className="notebook" style={{ marginTop: 20 }}>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Reactants</th>
+            <th>Products</th>
+            <th>Balanced?</th>
+          </tr>
+        </thead>
+        <tbody>
+          {allElements.map(el => {
+            const r = rCounts[el] || 0;
+            const p = pCounts[el] || 0;
+            const ok = r === p;
+            return (
+              <tr key={el}>
+                <td style={{ fontFamily: 'var(--font-mono)' }}>{el}</td>
+                <td className="mono">{r}</td>
+                <td className="mono">{p}</td>
+                <td style={{ color: ok ? 'var(--green)' : 'var(--red)', fontWeight: 600 }}>
+                  {ok ? '✓' : '✗'}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      {balanced && (
+        <div className="callout exp" style={{ marginTop: 14 }}>
+          <strong>Balanced ✓</strong> — every atom type has the same count on both sides. Mass is conserved.
+          {!correctAnswer && <div style={{ marginTop: 4, fontSize: '0.88rem' }}>Note: your coefficients aren't in the lowest ratio. Try dividing them by a common factor.</div>}
+        </div>
+      )}
+    </Interactive>
+  );
+}
+
+// =============== pH Scale Explorer ===============
+function PHExplorer() {
+  const substances = [
+    { name: 'Battery acid', ph: 0.5 },
+    { name: 'Lemon juice', ph: 2 },
+    { name: 'Vinegar', ph: 3 },
+    { name: 'Coffee', ph: 5 },
+    { name: 'Rainwater', ph: 5.5 },
+    { name: 'Pure water', ph: 7 },
+    { name: 'Blood', ph: 7.4 },
+    { name: 'Baking soda', ph: 9 },
+    { name: 'Soap', ph: 10 },
+    { name: 'Bleach', ph: 13 },
+  ];
+  const [ph, setPh] = useS2(7);
+
+  const colorFor = (v) => {
+    // Universal indicator colour approximation
+    if (v < 2) return 'oklch(50% 0.2 25)';
+    if (v < 4) return 'oklch(65% 0.2 35)';
+    if (v < 6) return 'oklch(72% 0.18 70)';
+    if (v < 7) return 'oklch(78% 0.18 100)';
+    if (v < 8) return 'oklch(72% 0.18 140)';
+    if (v < 10) return 'oklch(60% 0.16 180)';
+    if (v < 12) return 'oklch(50% 0.18 260)';
+    return 'oklch(40% 0.18 300)';
+  };
+  const nature = ph < 6.5 ? 'Acidic' : ph > 7.5 ? 'Basic (Alkaline)' : 'Neutral';
+
+  return (
+    <Interactive title="pH scale explorer">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 24 }}>
+        <div>
+          {/* Test tube */}
+          <svg viewBox="0 0 100 200" style={{ width: 90, display: 'block', margin: '0 auto' }}>
+            <path d="M 30 10 L 30 170 Q 30 190 50 190 Q 70 190 70 170 L 70 10 Z"
+                  fill="var(--paper)" stroke="var(--ink-2)" strokeWidth="1.5" />
+            <path d="M 34 70 L 34 170 Q 34 186 50 186 Q 66 186 66 170 L 66 70 Z"
+                  fill={colorFor(ph)} opacity="0.85" />
+            {/* meniscus */}
+            <ellipse cx="50" cy="70" rx="16" ry="3" fill={colorFor(ph)} opacity="0.95" />
+          </svg>
+          <div style={{ textAlign: 'center', marginTop: 8 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '2rem', fontWeight: 600 }}>{ph.toFixed(1)}</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.8rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{nature}</div>
+          </div>
+        </div>
+
+        <div>
+          {/* Scale visual */}
+          <div style={{ position: 'relative', height: 40, borderRadius: 4, overflow: 'hidden', marginBottom: 8,
+                        background: 'linear-gradient(to right, oklch(50% 0.2 25), oklch(72% 0.18 70), oklch(78% 0.18 100), oklch(72% 0.18 140), oklch(50% 0.18 260), oklch(40% 0.18 300))',
+                        border: '1px solid var(--rule)' }}>
+            <div style={{ position: 'absolute', left: `${(ph/14)*100}%`, top: 0, bottom: 0, width: 2, background: 'var(--ink)', transform: 'translateX(-1px)' }} />
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--ink-mute)' }}>
+            {[0,2,4,6,7,8,10,12,14].map(n => <span key={n}>{n}</span>)}
+          </div>
+          <input type="range" min="0" max="14" step="0.1" value={ph} onChange={e => setPh(+e.target.value)} style={{ marginTop: 10 }} />
+
+          <h4 style={{ marginTop: 20 }}>Match to a substance</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 6 }}>
+            {substances.map(s => {
+              const active = Math.abs(s.ph - ph) < 0.35;
+              return (
+                <button key={s.name} className={"btn small " + (active ? 'primary' : '')}
+                        onClick={() => setPh(s.ph)}
+                        style={{ justifyContent: 'space-between', display: 'flex' }}>
+                  <span>{s.name}</span>
+                  <span className="mono" style={{ opacity: 0.7 }}>pH {s.ph}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </Interactive>
+  );
+}
+
+// =============== Reaction Classifier (drag-free, click to sort) ===============
+function ReactionClassifier() {
+  const initial = [
+    { eq: '2KClO₃ → 2KCl + 3O₂', type: 'decomposition' },
+    { eq: 'Fe + CuSO₄ → FeSO₄ + Cu', type: 'displacement' },
+    { eq: 'H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O', type: 'neutralisation' },
+    { eq: 'N₂ + 3H₂ → 2NH₃', type: 'synthesis' },
+    { eq: '2H₂O → 2H₂ + O₂', type: 'decomposition' },
+    { eq: 'Mg + 2HCl → MgCl₂ + H₂', type: 'displacement' },
+    { eq: '2Mg + O₂ → 2MgO', type: 'synthesis' },
+    { eq: 'HCl + NaOH → NaCl + H₂O', type: 'neutralisation' },
+  ];
+  const [picks, setPicks] = useS2({});
+  const [checked, setChecked] = useS2(false);
+
+  const types = ['synthesis', 'decomposition', 'displacement', 'neutralisation'];
+  const typeLabel = { synthesis: 'Synthesis', decomposition: 'Decomposition', displacement: 'Displacement', neutralisation: 'Neutralisation' };
+  const typeColor = { synthesis: 'var(--green)', decomposition: 'var(--amber)', displacement: 'var(--blue)', neutralisation: 'var(--violet)' };
+
+  const allPicked = initial.every((_, i) => picks[i]);
+  const correctCount = initial.filter((r, i) => picks[i] === r.type).length;
+
+  return (
+    <Interactive title="Classify the reactions" badge="Drag-and-drop">
+      <p style={{ marginTop: 0 }}>Tap a reaction, then tap the reaction type it belongs to.</p>
+      <div style={{ display: 'grid', gap: 10, marginBottom: 16 }}>
+        {initial.map((r, i) => {
+          const pick = picks[i];
+          const correct = checked && pick === r.type;
+          const wrong = checked && pick && pick !== r.type;
+          return (
+            <div key={i} style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr auto',
+              gap: 12,
+              padding: '10px 14px',
+              background: 'var(--paper)',
+              border: '1px solid ' + (correct ? 'var(--green)' : wrong ? 'var(--red)' : 'var(--rule)'),
+              borderRadius: 6,
+              alignItems: 'center',
+            }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.95rem' }}>{r.eq}</span>
+              <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                {types.map(t => (
+                  <button key={t}
+                          className="btn small"
+                          onClick={() => setPicks(p => ({ ...p, [i]: t }))}
+                          style={{
+                            background: pick === t ? typeColor[t] : 'var(--paper-2)',
+                            color: pick === t ? 'white' : 'var(--ink-2)',
+                            borderColor: pick === t ? typeColor[t] : 'var(--rule)',
+                            fontSize: '0.72rem',
+                          }}>
+                    {typeLabel[t]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="row">
+        <button className="btn primary" disabled={!allPicked} onClick={() => setChecked(true)}>Check</button>
+        <button className="btn" onClick={() => { setPicks({}); setChecked(false); }}>Reset</button>
+        {checked && <span className="muted" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem' }}>Score: {correctCount} / {initial.length}</span>}
+      </div>
+    </Interactive>
+  );
+}
+
+Object.assign(window, { EquationBalancer, PHExplorer, ReactionClassifier });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, Interactive, FactCard */
+const { useState: useS3, useEffect: useE3, useRef: useR3 } = React;
+
+// =============== Reaction Rate Sandbox ===============
+// Particles colliding in a box; user controls temp/conc/surface-area/catalyst
+function RateSandbox() {
+  const [temp, setTemp] = useS3(40);      // 0–100
+  const [conc, setConc] = useS3(20);      // particle count 10–60
+  const [surface, setSurface] = useS3('chunks'); // chunks | powder
+  const [catalyst, setCatalyst] = useS3(false);
+  const canvasRef = useR3(null);
+  const stateRef = useR3({ particles: [], solids: [], products: 0, frame: 0 });
+  const [products, setProducts] = useS3(0);
+  const [elapsed, setElapsed] = useS3(0);
+  const startRef = useR3(Date.now());
+
+  // Initialise particles when conc changes
+  useE3(() => {
+    const W = 400, H = 260;
+    const parts = [];
+    for (let i = 0; i < conc; i++) {
+      parts.push({
+        x: 30 + Math.random() * (W - 60),
+        y: 30 + Math.random() * (H - 60),
+        vx: (Math.random() - 0.5),
+        vy: (Math.random() - 0.5),
+      });
+    }
+    // Solids (marble chips or powder)
+    const solids = [];
+    if (surface === 'chunks') {
+      for (let i = 0; i < 4; i++) solids.push({ x: 60 + i * 80, y: H - 30, r: 16 });
+    } else {
+      for (let i = 0; i < 24; i++) solids.push({ x: 40 + (i % 12) * 30, y: H - 30 - Math.floor(i/12)*20, r: 5 });
+    }
+    stateRef.current.particles = parts;
+    stateRef.current.solids = solids;
+    stateRef.current.products = 0;
+    setProducts(0);
+    startRef.current = Date.now();
+    setElapsed(0);
+  }, [conc, surface]);
+
+  // Animation loop
+  useE3(() => {
+    let raf;
+    const tick = () => {
+      const ctx = canvasRef.current?.getContext('2d');
+      if (!ctx) { raf = requestAnimationFrame(tick); return; }
+      const W = 400, H = 260;
+      const st = stateRef.current;
+      st.frame++;
+      ctx.clearRect(0, 0, W, H);
+
+      // bg grid
+      ctx.strokeStyle = 'rgba(128,128,128,0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Speed multiplier by temp
+      const speedMul = 0.3 + (temp / 100) * 2.5;
+
+      // Draw solids
+      st.solids.forEach(s => {
+        if (s.r <= 0) return;
+        ctx.fillStyle = 'oklch(50% 0.02 85)';
+        ctx.strokeStyle = 'oklch(30% 0.02 85)';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+
+      // Draw + move particles
+      const threshold = catalyst ? 0.4 : 0.7; // activation "energy" threshold
+      st.particles.forEach(p => {
+        p.x += p.vx * speedMul;
+        p.y += p.vy * speedMul;
+        if (p.x < 8 || p.x > W - 8) p.vx *= -1;
+        if (p.y < 8 || p.y > H - 8) p.vy *= -1;
+
+        // Collide with solids
+        for (const s of st.solids) {
+          if (s.r <= 0) continue;
+          const dx = p.x - s.x, dy = p.y - s.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < s.r + 4) {
+            // reaction chance = depends on speed*catalyst
+            const v = Math.sqrt(p.vx * p.vx + p.vy * p.vy) * speedMul;
+            if (v > threshold && Math.random() < 0.15) {
+              st.products++;
+              // shrink solid slightly
+              s.r -= 0.12;
+              // reset particle
+              p.x = 20 + Math.random() * (W - 40);
+              p.y = 20;
+              p.vx = (Math.random() - 0.5);
+              p.vy = (Math.random() - 0.5);
+            } else {
+              // bounce
+              p.vx = dx / d * Math.abs(p.vx) * 1.02;
+              p.vy = dy / d * Math.abs(p.vy) * 1.02;
+            }
+            break;
+          }
+        }
+
+        ctx.fillStyle = 'oklch(55% 0.15 240)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+      });
+
+      if (st.frame % 6 === 0) {
+        setProducts(st.products);
+        setElapsed(((Date.now() - startRef.current) / 1000));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [temp, catalyst]);
+
+  const reset = () => {
+    const st = stateRef.current;
+    st.products = 0;
+    setProducts(0);
+    startRef.current = Date.now();
+    setElapsed(0);
+    // regenerate solids
+    const H = 260;
+    if (surface === 'chunks') {
+      st.solids = Array.from({ length: 4 }, (_, i) => ({ x: 60 + i * 80, y: H - 30, r: 16 }));
+    } else {
+      st.solids = Array.from({ length: 24 }, (_, i) => ({ x: 40 + (i % 12) * 30, y: H - 30 - Math.floor(i/12)*20, r: 5 }));
+    }
+  };
+
+  const rate = elapsed > 0 ? (products / elapsed).toFixed(1) : '0.0';
+
+  return (
+    <Interactive title="Reaction rate sandbox" badge="Simulation">
+      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 20 }}>
+        <div>
+          <canvas ref={canvasRef} width="400" height="260" style={{ width: '100%', border: '1px solid var(--rule)', borderRadius: 6, background: 'var(--paper)', display: 'block' }} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 10 }}>
+            <FactCard label="Products made" value={products} />
+            <FactCard label="Time (s)" value={elapsed.toFixed(1)} />
+            <FactCard label="Rate (/s)" value={rate} />
+          </div>
+        </div>
+
+        <div>
+          <div style={{ marginBottom: 14 }}>
+            <div className="hstack" style={{ justifyContent: 'space-between' }}>
+              <label style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem' }}>Temperature</label>
+              <span className="mono" style={{ fontSize: '0.85rem' }}>{temp}°C</span>
+            </div>
+            <input type="range" min="0" max="100" value={temp} onChange={e => setTemp(+e.target.value)} />
+          </div>
+          <div style={{ marginBottom: 14 }}>
+            <div className="hstack" style={{ justifyContent: 'space-between' }}>
+              <label style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem' }}>Acid concentration (particles)</label>
+              <span className="mono" style={{ fontSize: '0.85rem' }}>{conc}</span>
+            </div>
+            <input type="range" min="10" max="60" value={conc} onChange={e => setConc(+e.target.value)} />
+          </div>
+          <div style={{ marginBottom: 14 }}>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', marginBottom: 4 }}>Surface area</div>
+            <div className="seg">
+              <button className={surface === 'chunks' ? 'active' : ''} onClick={() => setSurface('chunks')}>Chunks</button>
+              <button className={surface === 'powder' ? 'active' : ''} onClick={() => setSurface('powder')}>Powder</button>
+            </div>
+          </div>
+          <div style={{ marginBottom: 14 }}>
+            <label className="hstack" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', cursor: 'pointer' }}>
+              <input type="checkbox" checked={catalyst} onChange={e => setCatalyst(e.target.checked)} />
+              <span>Add catalyst (lowers activation energy)</span>
+            </label>
+          </div>
+          <button className="btn" onClick={reset}>Reset timer</button>
+
+          <div className="callout note" style={{ marginTop: 18, fontSize: '0.85rem' }}>
+            <strong>Collision theory in action.</strong> Faster particles (higher temp), more particles (higher conc), more exposed surface, or a catalyst all create more successful collisions per second.
+          </div>
+        </div>
+      </div>
+    </Interactive>
+  );
+}
+
+Object.assign(window, { RateSandbox });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, Interactive, FactCard */
+const { useState: useS4, useEffect: useE4, useMemo: useM4, useRef: useR4 } = React;
+
+// =============== Half-life Visualiser ===============
+function HalfLifeViz() {
+  const [halfLife, setHalfLife] = useS4(8); // days
+  const isotopes = [
+    { name: 'Polonium-214', value: 0.000164 / 86400, unit: 'days' },
+    { name: 'Iodine-131', value: 8, unit: 'days' },
+    { name: 'Cobalt-60', value: 5.27 * 365, unit: 'days' },
+    { name: 'Carbon-14', value: 5730 * 365, unit: 'days' },
+  ];
+  const [selected, setSelected] = useS4(1); // I-131
+  const chosen = isotopes[selected];
+  const [t, setT] = useS4(0); // time in half-lives
+  const [playing, setPlaying] = useS4(false);
+  const atomCount = 100;
+  const rafRef = useR4();
+
+  useE4(() => {
+    if (!playing) return;
+    let last = Date.now();
+    const step = () => {
+      const now = Date.now();
+      const dt = (now - last) / 1000;
+      last = now;
+      setT(prev => {
+        const next = prev + dt * 0.4;
+        if (next >= 5) { setPlaying(false); return 5; }
+        return next;
+      });
+      rafRef.current = requestAnimationFrame(step);
+    };
+    rafRef.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [playing]);
+
+  // Seed decay times for each atom (deterministic across t values)
+  const decayTimes = useM4(() => {
+    return Array.from({ length: atomCount }, () => -Math.log(1 - Math.random()) / Math.LN2);
+  }, []);
+
+  const remaining = decayTimes.filter(d => d > t).length;
+  const fraction = Math.pow(0.5, t);
+  const timeElapsed = t * chosen.value;
+  const timeLabel = timeElapsed < 1 ? `${(timeElapsed * 24).toFixed(1)} h` :
+                     timeElapsed < 365 ? `${timeElapsed.toFixed(1)} d` :
+                     `${(timeElapsed / 365).toFixed(1)} y`;
+
+  // Decay curve path
+  const curvePath = useM4(() => {
+    const W = 240, H = 120;
+    let d = '';
+    for (let i = 0; i <= 60; i++) {
+      const tt = (i / 60) * 5;
+      const y = H - (Math.pow(0.5, tt) * H);
+      const x = (tt / 5) * W;
+      d += (i === 0 ? 'M' : 'L') + x + ',' + y + ' ';
+    }
+    return d;
+  }, []);
+
+  return (
+    <Interactive title="Half-life visualiser" badge="Simulation">
+      <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 20 }}>
+        <div>
+          <h4 style={{ marginTop: 0, marginBottom: 8 }}>Remaining atoms</h4>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(10, 1fr)',
+            gap: 4,
+            padding: 12,
+            background: 'var(--paper)',
+            border: '1px solid var(--rule)',
+            borderRadius: 6,
+          }}>
+            {decayTimes.map((d, i) => (
+              <div key={i} className={"atom-dot" + (d < t ? ' decayed' : '')} />
+            ))}
+          </div>
+          <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            <FactCard label="Remaining" value={`${remaining} / 100`} />
+            <FactCard label="Fraction" value={`${(fraction * 100).toFixed(1)}%`} />
+          </div>
+        </div>
+
+        <div>
+          <h4 style={{ marginTop: 0 }}>Decay curve</h4>
+          <svg viewBox="0 0 260 140" style={{ width: '100%', border: '1px solid var(--rule)', borderRadius: 6, background: 'var(--paper)' }}>
+            {/* Axes */}
+            <line x1="10" y1="120" x2="250" y2="120" stroke="var(--ink-faint)" />
+            <line x1="10" y1="10" x2="10" y2="120" stroke="var(--ink-faint)" />
+            {/* half-life markers */}
+            {[1, 2, 3, 4].map(n => {
+              const x = 10 + (n / 5) * 240;
+              return <line key={n} x1={x} y1="10" x2={x} y2="120" stroke="var(--rule)" strokeDasharray="2,3" />;
+            })}
+            <path d={curvePath} fill="none" stroke="var(--violet)" strokeWidth="2" transform="translate(10,0)" />
+            {/* current */}
+            <line
+              x1={10 + (t / 5) * 240} y1="10"
+              x2={10 + (t / 5) * 240} y2="120"
+              stroke="var(--red)" strokeWidth="1.5"
+            />
+            <circle cx={10 + (t / 5) * 240} cy={120 - fraction * 110} r="4" fill="var(--red)" />
+            {/* labels */}
+            <text x="12" y="135" fontSize="9" fill="var(--ink-mute)" fontFamily="var(--font-mono)">0</text>
+            <text x="245" y="135" fontSize="9" fill="var(--ink-mute)" fontFamily="var(--font-mono)">5t½</text>
+            <text x="1" y="15" fontSize="9" fill="var(--ink-mute)" fontFamily="var(--font-mono)">N₀</text>
+            <text x="1" y="120" fontSize="9" fill="var(--ink-mute)" fontFamily="var(--font-mono)">0</text>
+          </svg>
+
+          <div style={{ marginTop: 12 }}>
+            <div className="hstack" style={{ justifyContent: 'space-between' }}>
+              <label style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem' }}>Time (half-lives)</label>
+              <span className="mono">{t.toFixed(2)} · {timeLabel}</span>
+            </div>
+            <input type="range" min="0" max="5" step="0.05" value={t} onChange={e => { setT(+e.target.value); setPlaying(false); }} />
+          </div>
+
+          <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
+            <button className="btn primary" onClick={() => { if (t >= 5) setT(0); setPlaying(p => !p); }}>
+              {playing ? '⏸ Pause' : '▶ Play'}
+            </button>
+            <button className="btn" onClick={() => { setT(0); setPlaying(false); }}>Reset</button>
+          </div>
+
+          <div style={{ marginTop: 14 }}>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.78rem', color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>Isotope</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
+              {isotopes.map((iso, i) => (
+                <button key={iso.name} className={"btn small " + (selected === i ? 'primary' : '')}
+                        onClick={() => { setSelected(i); setT(0); setPlaying(false); }}>
+                  {iso.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Interactive>
+  );
+}
+
+// =============== Nuclear Decay Equation Builder ===============
+function DecayBuilder() {
+  const problems = [
+    { parent: { mass: 238, num: 92, sym: 'U' }, mode: 'alpha', daughter: { mass: 234, num: 90, sym: 'Th' } },
+    { parent: { mass: 226, num: 88, sym: 'Ra' }, mode: 'alpha', daughter: { mass: 222, num: 86, sym: 'Rn' } },
+    { parent: { mass: 210, num: 84, sym: 'Po' }, mode: 'alpha', daughter: { mass: 206, num: 82, sym: 'Pb' } },
+    { parent: { mass: 14, num: 6, sym: 'C' }, mode: 'beta', daughter: { mass: 14, num: 7, sym: 'N' } },
+    { parent: { mass: 131, num: 53, sym: 'I' }, mode: 'beta', daughter: { mass: 131, num: 54, sym: 'Xe' } },
+    { parent: { mass: 90, num: 38, sym: 'Sr' }, mode: 'beta', daughter: { mass: 90, num: 39, sym: 'Y' } },
+  ];
+  const [qi, setQi] = useS4(0);
+  const p = problems[qi];
+  const [mass, setMass] = useS4('');
+  const [num, setNum] = useS4('');
+  const [checked, setChecked] = useS4(false);
+
+  useE4(() => { setMass(''); setNum(''); setChecked(false); }, [qi]);
+
+  const correctMass = p.daughter.mass;
+  const correctNum = p.daughter.num;
+  const isRight = checked && +mass === correctMass && +num === correctNum;
+
+  const emitted = p.mode === 'alpha'
+    ? { mass: 4, num: 2, sym: 'He', label: 'α' }
+    : { mass: 0, num: -1, sym: 'e', label: 'β⁻' };
+
+  const NucSym = ({ mass, num, sym }) => (
+    <span style={{ display: 'inline-flex', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '1.1em' }}>
+      <span style={{ display: 'inline-flex', flexDirection: 'column', fontSize: '0.65em', lineHeight: 1, textAlign: 'right', marginRight: 2 }}>
+        <span>{mass}</span>
+        <span>{num < 0 ? '−1' : num}</span>
+      </span>
+      <span style={{ fontSize: '1.3em', fontWeight: 500 }}>{sym}</span>
+    </span>
+  );
+
+  return (
+    <Interactive title="Nuclear decay equation builder">
+      <div className="row" style={{ marginBottom: 14, gap: 6, flexWrap: 'wrap' }}>
+        {problems.map((_, i) => (
+          <button key={i} className={"btn small " + (i === qi ? 'primary' : '')} onClick={() => setQi(i)}>
+            {problems[i].parent.sym}-{problems[i].parent.mass} ({problems[i].mode})
+          </button>
+        ))}
+      </div>
+
+      <div style={{ padding: '24px 20px', background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 6, textAlign: 'center' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <NucSym {...p.parent} />
+          <span style={{ color: 'var(--ink-mute)' }}>→</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ display: 'inline-flex', flexDirection: 'column', fontSize: '0.72em', gap: 2, marginRight: 2 }}>
+              <input type="number" value={mass} onChange={e => setMass(e.target.value)} placeholder="?"
+                     style={{ width: 44, fontFamily: 'var(--font-mono)', textAlign: 'center', padding: '2px 3px',
+                              borderColor: checked ? (+mass === correctMass ? 'var(--green)' : 'var(--red)') : 'var(--rule)' }} />
+              <input type="number" value={num} onChange={e => setNum(e.target.value)} placeholder="?"
+                     style={{ width: 44, fontFamily: 'var(--font-mono)', textAlign: 'center', padding: '2px 3px',
+                              borderColor: checked ? (+num === correctNum ? 'var(--green)' : 'var(--red)') : 'var(--rule)' }} />
+            </span>
+            <span style={{ fontSize: '1.3em', fontWeight: 500, marginLeft: 6 }}>?</span>
+          </span>
+          <span style={{ color: 'var(--ink-mute)' }}>+</span>
+          <NucSym {...emitted} />
+        </div>
+
+        <div style={{ marginTop: 20, fontSize: '0.85rem', fontFamily: 'var(--font-sans)', color: 'var(--ink-mute)' }}>
+          Balance the mass number (top) and atomic number (bottom). The {p.mode === 'alpha' ? 'α particle' : 'β particle'} removes{' '}
+          <strong>{p.mode === 'alpha' ? '4 mass & 2 protons' : '0 mass but +1 proton (neutron → proton + electron)'}</strong>.
+        </div>
+
+        <div className="row" style={{ marginTop: 14, justifyContent: 'center' }}>
+          <button className="btn primary" onClick={() => setChecked(true)}>Check</button>
+          <button className="btn" onClick={() => { setMass(''); setNum(''); setChecked(false); }}>Clear</button>
+        </div>
+
+        {checked && (
+          <div className={"callout " + (isRight ? 'exp' : 'warn')} style={{ marginTop: 16, textAlign: 'left' }}>
+            {isRight
+              ? <><strong>Correct ✓</strong> — the daughter is <strong>{p.daughter.sym}-{p.daughter.mass}</strong> (atomic number {p.daughter.num}).</>
+              : <><strong>Not balanced yet.</strong> Mass numbers must sum to {p.parent.mass}. Atomic numbers must sum to {p.parent.num}.</>
+            }
+          </div>
+        )}
+      </div>
+    </Interactive>
+  );
+}
+
+// =============== Fission vs Fusion Animated Diagram ===============
+function FissionFusionDiagram() {
+  const [mode, setMode] = useS4('fission');
+  const [playing, setPlaying] = useS4(true);
+  const [tick, setTick] = useS4(0);
+  useE4(() => {
+    if (!playing) return;
+    const id = setInterval(() => setTick(t => (t + 1) % 120), 40);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  const t = tick / 120; // 0..1
+  const phase = t < 0.4 ? 'approach' : t < 0.55 ? 'react' : 'spread';
+
+  return (
+    <Interactive title="Fission vs fusion — animated">
+      <div className="row" style={{ marginBottom: 12, justifyContent: 'space-between' }}>
+        <div className="seg">
+          <button className={mode === 'fission' ? 'active' : ''} onClick={() => { setMode('fission'); setTick(0); }}>Fission</button>
+          <button className={mode === 'fusion' ? 'active' : ''} onClick={() => { setMode('fusion'); setTick(0); }}>Fusion</button>
+        </div>
+        <button className="btn small" onClick={() => setPlaying(p => !p)}>{playing ? '⏸' : '▶'}</button>
+      </div>
+
+      <svg viewBox="0 0 400 180" style={{ width: '100%', border: '1px solid var(--rule)', borderRadius: 6, background: 'var(--paper)' }}>
+        {mode === 'fission' && (() => {
+          const incomingX = phase === 'approach' ? 20 + t * 400 : 180;
+          const centerX = 200, centerY = 90;
+          const splitOffset = phase === 'spread' ? (t - 0.55) * 200 : 0;
+          return (
+            <>
+              {/* incoming neutron */}
+              {phase === 'approach' && (
+                <circle cx={incomingX} cy="90" r="4" fill="var(--ink-mute)" />
+              )}
+              {/* U-235 or daughters */}
+              {phase !== 'spread' ? (
+                <g>
+                  <circle cx={centerX} cy={centerY} r="22" fill="var(--violet)" opacity="0.85" />
+                  <text x={centerX} y={centerY + 4} textAnchor="middle" fill="white" fontFamily="var(--font-mono)" fontSize="11" fontWeight="600">²³⁵U</text>
+                </g>
+              ) : (
+                <g>
+                  <circle cx={centerX - 40 - splitOffset * 0.5} cy={centerY - 15} r="16" fill="var(--blue)" opacity="0.85" />
+                  <text x={centerX - 40 - splitOffset * 0.5} y={centerY - 11} textAnchor="middle" fill="white" fontFamily="var(--font-mono)" fontSize="9" fontWeight="600">Ba</text>
+                  <circle cx={centerX + 40 + splitOffset * 0.5} cy={centerY + 15} r="14" fill="var(--green)" opacity="0.85" />
+                  <text x={centerX + 40 + splitOffset * 0.5} y={centerY + 19} textAnchor="middle" fill="white" fontFamily="var(--font-mono)" fontSize="9" fontWeight="600">Kr</text>
+                  {/* 3 neutrons */}
+                  {[0, 1, 2].map(i => {
+                    const angle = -Math.PI / 4 + (i * Math.PI / 4);
+                    return (
+                      <circle key={i}
+                        cx={centerX + Math.cos(angle) * splitOffset * 2}
+                        cy={centerY + Math.sin(angle) * splitOffset * 2}
+                        r="3" fill="var(--ink-mute)" />
+                    );
+                  })}
+                  {/* energy burst */}
+                  {phase === 'react' && <circle cx={centerX} cy={centerY} r={40 * (1 - (t - 0.4) / 0.15)} fill="none" stroke="var(--amber)" strokeWidth="2" opacity="0.7" />}
+                </g>
+              )}
+              <text x="200" y="170" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fill="var(--ink-mute)">
+                n + ²³⁵U → ¹⁴¹Ba + ⁹²Kr + 3n + energy
+              </text>
+            </>
+          );
+        })()}
+
+        {mode === 'fusion' && (() => {
+          const leftX = phase === 'approach' ? 40 + t * 350 : 180;
+          const rightX = phase === 'approach' ? 360 - t * 350 : 220;
+          return (
+            <>
+              {phase !== 'spread' ? (
+                <>
+                  <circle cx={leftX} cy="90" r="14" fill="var(--blue)" opacity="0.85" />
+                  <text x={leftX} y="94" textAnchor="middle" fill="white" fontFamily="var(--font-mono)" fontSize="9" fontWeight="600">²H</text>
+                  <circle cx={rightX} cy="90" r="16" fill="var(--blue)" opacity="0.85" />
+                  <text x={rightX} y="94" textAnchor="middle" fill="white" fontFamily="var(--font-mono)" fontSize="9" fontWeight="600">³H</text>
+                </>
+              ) : (
+                <>
+                  <circle cx="190" cy="90" r="22" fill="var(--amber)" opacity="0.9" />
+                  <text x="190" y="94" textAnchor="middle" fill="white" fontFamily="var(--font-mono)" fontSize="11" fontWeight="600">⁴He</text>
+                  <circle cx={230 + (t - 0.55) * 200} cy="90" r="4" fill="var(--ink-mute)" />
+                  <circle cx="190" cy="90" r={40 * (1 - (t - 0.55) / 0.3)} fill="none" stroke="var(--amber)" strokeWidth="2" opacity="0.7" />
+                </>
+              )}
+              <text x="200" y="170" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="11" fill="var(--ink-mute)">
+                ²H + ³H → ⁴He + n + energy
+              </text>
+            </>
+          );
+        })()}
+      </svg>
+    </Interactive>
+  );
+}
+
+Object.assign(window, { HalfLifeViz, DecayBuilder, FissionFusionDiagram });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, ChapterHeader, SectionHead, Callout, SectionFooter, Eq, FactCard, Quiz, MassBalance */
+
+function Section_6_1_1({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What does the law of conservation of mass state?", options: ["Mass is always lost in reactions", "Mass cannot be created or destroyed in a chemical reaction", "Mass changes depending on temperature", "Mass is only conserved in gases"], correct: 1, explain: "Total reactant mass equals total product mass — atoms are only rearranged." },
+    { q: "Who first formulated the law of conservation of mass?", options: ["Dalton in 1800", "Lavoisier in 1789", "Einstein in 1905", "Newton in 1687"], correct: 1, explain: "Antoine Lavoisier, a French chemist, formulated it in 1789." },
+    { q: "What happens to atoms during a chemical reaction?", options: ["Some are destroyed", "New atoms are created", "They are rearranged into new combinations", "They vanish as energy"], correct: 2, explain: "Atoms are merely rearranged — no atoms are created or destroyed." },
+    { q: "Why might mass appear to decrease when wood burns in an open container?", options: ["Atoms are destroyed", "Gases (CO₂, H₂O vapour) escape into the air", "The wood shrinks", "Energy leaves as heat, lowering mass"], correct: 1, explain: "Gaseous products drift off and aren't weighed." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.1.1" title="The law of conservation of mass" />
+      <p>The <strong>law of conservation of mass</strong> states that mass cannot be created or destroyed in a chemical reaction. The total mass of the reactants must equal the total mass of the products.</p>
+      <p>This was first formulated by the French chemist <strong>Antoine Lavoisier</strong> in 1789 and is one of the cornerstones of modern chemistry.</p>
+
+      <div className="fact-grid">
+        <FactCard label="Formulated" value="1789" />
+        <FactCard label="By" value="Lavoisier" />
+        <FactCard label="Holds for" value="All chem. rxns" />
+      </div>
+
+      <h3>Atoms are rearranged, not made or destroyed</h3>
+      <p>During a chemical reaction, bonds between atoms break and new bonds form — but every atom that started is still there at the end.</p>
+      <Eq block>2H₂ + O₂ → 2H₂O</Eq>
+      <p>Four hydrogens and two oxygens on each side. The mass before equals the mass after.</p>
+
+      <MassBalance />
+
+      <Callout type="key" title="Why does it sometimes look like mass changed?">
+        If a reaction happens in an open container and produces a gas, that gas escapes into the air and you can't weigh it. Likewise, a reaction that absorbs a gas (e.g. magnesium burning in air) appears to gain mass. Seal the container and the total stays the same.
+      </Callout>
+
+      <h3>Key points</h3>
+      <ul>
+        <li>Atoms are not created or destroyed in a chemical reaction.</li>
+        <li>The same number of each type of atom is on both sides of a balanced equation.</li>
+        <li>Total mass of reactants = total mass of products.</li>
+        <li>Applies to combustion, neutralisation, decomposition — every chemical reaction.</li>
+      </ul>
+
+      <Quiz sectionId="6.1.1" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.1.1" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_1_2({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "Which type of reaction is best suited for demonstrating conservation of mass in an open container?", options: ["Combustion of paper", "A precipitation reaction with no gas", "Metal burning in air", "Any reaction producing CO₂"], correct: 1, explain: "Precipitation reactions don't release or absorb gas, so mass is easy to track." },
+    { q: "Why is it important to seal the flask during this practical?", options: ["To make the reaction faster", "To keep the temperature constant", "To prevent gases entering or leaving, so all matter is weighed", "To stop the reaction"], correct: 2, explain: "Sealing prevents gas exchange, so nothing enters or escapes the system." },
+    { q: "What precipitate forms in the lead(II) nitrate + potassium iodide reaction?", options: ["White potassium nitrate", "Yellow lead iodide", "Blue copper iodide", "Black lead oxide"], correct: 1, explain: "A bright yellow precipitate of PbI₂ forms." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.1.2" title="Practical: demonstrate conservation of mass" />
+      <p>To demonstrate the law, measure the mass of reactants <em>before</em> a reaction and compare with the mass of products <em>after</em>. If done carefully, the total mass should stay the same within experimental error.</p>
+
+      <Callout type="exp" title="Aim">
+        To demonstrate the law of conservation of mass by measuring the mass of reactants and products in a sealed chemical reaction.
+      </Callout>
+
+      <h3>Materials</h3>
+      <ul>
+        <li>Conical flask with stopper</li>
+        <li>Small test tube</li>
+        <li>Lead(II) nitrate solution</li>
+        <li>Potassium iodide solution</li>
+        <li>Electronic balance</li>
+        <li>Safety goggles and gloves</li>
+      </ul>
+
+      <h3>Procedure</h3>
+      <ol>
+        <li>Put on safety goggles and gloves.</li>
+        <li>Pour ~10 mL of lead(II) nitrate into the conical flask.</li>
+        <li>Pour ~5 mL of potassium iodide into the small test tube.</li>
+        <li>Lower the test tube into the flask without mixing the liquids.</li>
+        <li>Seal the flask with the stopper.</li>
+        <li>Weigh the whole apparatus. Record the mass.</li>
+        <li>Tilt the flask so the solutions mix — a yellow precipitate forms.</li>
+        <li>Re-weigh and record.</li>
+        <li>Compare before and after.</li>
+      </ol>
+
+      <Eq block>Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)</Eq>
+
+      <Callout type="warn" title="Safety">
+        Lead compounds are toxic. Wear gloves, handle with care, and dispose of waste in a labelled heavy-metals container — never down the sink.
+      </Callout>
+
+      <h3>Results table</h3>
+      <table className="notebook">
+        <thead><tr><th>Measurement</th><th>Mass</th></tr></thead>
+        <tbody>
+          <tr><td>Mass before reaction</td><td>_________ g</td></tr>
+          <tr><td>Mass after reaction</td><td>_________ g</td></tr>
+          <tr><td>Difference</td><td>_________ g</td></tr>
+        </tbody>
+      </table>
+
+      <Quiz sectionId="6.1.2" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.1.2" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_1_3({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What is a closed system?", options: ["A warm container", "A system where no matter can enter or leave", "A glass tube open to air", "A container full of liquid"], correct: 1, explain: "A closed system is sealed so matter cannot get in or out." },
+    { q: "Why is mass conserved in a closed system?", options: ["Because the temperature doesn't change", "Because all atoms remain inside the system", "Because there are no chemical reactions", "Because gases don't exist inside"], correct: 1, explain: "Atoms can't escape, so total mass stays constant." },
+    { q: "When magnesium burns in an open flame, the product appears heavier. Why?", options: ["Magnesium atoms gain weight", "Oxygen from air combines with the magnesium", "Heat adds mass", "Moisture absorbs into the ash"], correct: 1, explain: "Mg combines with O₂ from the air to make MgO — the oxygen's mass is added." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.1.3" title="Mass conservation in closed systems" />
+      <p>A <strong>closed system</strong> is an environment in which no matter can enter or leave. Any reaction inside must obey the law of conservation of mass because every reactant and product stays inside the boundary.</p>
+
+      <h3>Open vs closed systems</h3>
+      <table className="notebook">
+        <thead><tr><th>Feature</th><th>Open system</th><th>Closed system</th></tr></thead>
+        <tbody>
+          <tr><td>Can matter enter/leave?</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Can gases escape?</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Apparent mass change?</td><td>May appear to change</td><td>Remains the same</td></tr>
+          <tr><td>Example</td><td>Burning paper in air</td><td>Reaction in a sealed flask</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Closed-system examples</h3>
+      <ul>
+        <li>Baking soda + vinegar in a sealed bottle — CO₂ is trapped inside, mass unchanged.</li>
+        <li>Iron rusting in a sealed bag — mass(iron) + mass(oxygen) = mass(rust).</li>
+        <li>Combustion in a bomb calorimeter — used to measure energy changes without losing mass.</li>
+      </ul>
+
+      <Callout type="key" title="In open systems, mass is still conserved — you just can't see it all">
+        When wood burns, CO₂ and water vapour drift away. The ash weighs less than the wood, but if you collected every gas molecule the total mass would balance.
+      </Callout>
+
+      <Quiz sectionId="6.1.3" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.1.3" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+Object.assign(window, { Section_6_1_1, Section_6_1_2, Section_6_1_3 });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, ChapterHeader, SectionHead, Callout, SectionFooter, Eq, FactCard, Quiz, EquationBalancer, PHExplorer, ReactionClassifier */
+
+function Section_6_2_1({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What does IUPAC stand for?", options: ["International Union of Pure and Applied Chemistry", "Institute of Universal Periodic Atomic Compounds", "International Usage of Polymers and Compounds", "Independent Union of Public Atomic Chemists"], correct: 0, explain: "IUPAC sets the standard naming rules for chemicals worldwide." },
+    { q: "What is the correct formula for aluminium oxide?", options: ["AlO", "Al₂O", "Al₂O₃", "AlO₃"], correct: 2, explain: "Al³⁺ and O²⁻ swap charges → Al₂O₃." },
+    { q: "Which naming rule applies only to covalent compounds?", options: ["Ending in '-ide'", "Using Greek prefixes (mono-, di-, tri-)", "Listing metal first", "Using Roman numerals"], correct: 1, explain: "Greek prefixes indicate atom counts in covalent compounds." },
+    { q: "What is the formula for calcium chloride?", options: ["CaCl", "Ca₂Cl", "CaCl₂", "Ca₂Cl₃"], correct: 2, explain: "Ca²⁺ balances two Cl⁻." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.2.1" title="IUPAC naming & chemical formulae" />
+      <p>IUPAC — the <strong>International Union of Pure and Applied Chemistry</strong> — provides standardised rules so chemists around the world can clearly communicate about chemicals.</p>
+
+      <h3>Two main compound types</h3>
+      <ul>
+        <li><strong>Ionic</strong> — metal + non-metal, held together by electrostatic attraction between ions.</li>
+        <li><strong>Covalent</strong> — non-metal + non-metal, held together by shared electrons.</li>
+      </ul>
+
+      <h3>Naming ionic compounds</h3>
+      <ol>
+        <li>Metal (cation) comes first.</li>
+        <li>Non-metal (anion) second, ending in <em>-ide</em>.</li>
+        <li>For transition metals with variable charges, use Roman numerals: iron(II), iron(III).</li>
+      </ol>
+      <div className="fact-grid">
+        <FactCard label="NaCl" value="sodium chloride" />
+        <FactCard label="MgO" value="magnesium oxide" />
+        <FactCard label="FeCl₃" value="iron(III) chloride" />
+      </div>
+
+      <h3>Writing formulae: the 'swap and drop'</h3>
+      <p>The total positive charge must equal the total negative charge. Swap the charges as subscripts, then simplify.</p>
+      <Eq block>Aluminium oxide: Al³⁺ + O²⁻  →  Al₂O₃</Eq>
+
+      <h3>Polyatomic ions you should know</h3>
+      <table className="notebook">
+        <thead><tr><th>Name</th><th>Formula</th><th>Charge</th></tr></thead>
+        <tbody>
+          <tr><td>Hydroxide</td><td>OH</td><td>1−</td></tr>
+          <tr><td>Nitrate</td><td>NO₃</td><td>1−</td></tr>
+          <tr><td>Carbonate</td><td>CO₃</td><td>2−</td></tr>
+          <tr><td>Sulfate</td><td>SO₄</td><td>2−</td></tr>
+          <tr><td>Phosphate</td><td>PO₄</td><td>3−</td></tr>
+          <tr><td>Ammonium</td><td>NH₄</td><td>1+</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Naming covalent compounds</h3>
+      <p>Greek prefixes indicate the number of atoms.</p>
+      <table className="notebook">
+        <thead><tr><th>Prefix</th><th>Number</th><th>Prefix</th><th>Number</th></tr></thead>
+        <tbody>
+          <tr><td>mono-</td><td>1</td><td>tetra-</td><td>4</td></tr>
+          <tr><td>di-</td><td>2</td><td>penta-</td><td>5</td></tr>
+          <tr><td>tri-</td><td>3</td><td>hexa-</td><td>6</td></tr>
+        </tbody>
+      </table>
+      <div className="fact-grid">
+        <FactCard label="CO" value="carbon monoxide" />
+        <FactCard label="CO₂" value="carbon dioxide" />
+        <FactCard label="SF₆" value="sulfur hexafluoride" />
+      </div>
+
+      <Quiz sectionId="6.2.1" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.2.1" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_2_2({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What is the state symbol for aqueous (dissolved in water)?", options: ["(s)", "(l)", "(g)", "(aq)"], correct: 3, explain: "(aq) means 'aqueous', i.e. dissolved in water." },
+    { q: "When balancing an equation, what must you never change?", options: ["Coefficients", "Subscripts", "State symbols", "The arrow direction"], correct: 1, explain: "Subscripts define the substance — changing them makes it a different chemical." },
+    { q: "What products form when a metal reacts with an acid?", options: ["Salt + oxygen", "Salt + water", "Salt + hydrogen gas", "Salt + carbon dioxide"], correct: 2, explain: "metal + acid → salt + hydrogen gas." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.2.2" title="Representing and balancing equations" />
+      <p>Chemical reactions can be represented as <strong>word equations</strong>, <strong>chemical (symbol) equations</strong>, or <strong>balanced chemical equations</strong> — where each atom type has the same count on both sides.</p>
+
+      <h3>State symbols</h3>
+      <table className="notebook">
+        <thead><tr><th>Symbol</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td>(s)</td><td>solid</td></tr>
+          <tr><td>(l)</td><td>liquid</td></tr>
+          <tr><td>(g)</td><td>gas</td></tr>
+          <tr><td>(aq)</td><td>aqueous (dissolved in water)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Balancing an equation</h3>
+      <ol>
+        <li>Write the correct formulae for all reactants and products.</li>
+        <li>Count atoms of each element on both sides.</li>
+        <li>Add coefficients (numbers in front) to balance. <strong>Never change subscripts.</strong></li>
+        <li>Check everything is balanced.</li>
+      </ol>
+
+      <EquationBalancer />
+
+      <h3>Predicting products</h3>
+      <ul>
+        <li>Metal + oxygen → metal oxide</li>
+        <li>Metal + acid → salt + hydrogen gas</li>
+        <li>Acid + base → salt + water</li>
+        <li>Acid + carbonate → salt + water + carbon dioxide</li>
+        <li>Metal + water → metal hydroxide + hydrogen gas</li>
+      </ul>
+
+      <Quiz sectionId="6.2.2" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.2.2" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_2_3({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What happens to atoms during a chemical reaction?", options: ["Some are destroyed", "They are rearranged into new combinations", "Atoms split into smaller pieces", "Atoms gain new protons"], correct: 1, explain: "Atoms are only rearranged — bonds break and new ones form." },
+    { q: "Why is modelling reactions useful?", options: ["It changes the outcome", "It makes reactions faster", "It helps visualise atoms and why mass is conserved", "It removes the need to balance equations"], correct: 2, explain: "Models reveal what's happening at the atomic level." },
+    { q: "In 2H₂ + O₂ → 2H₂O, how many oxygen atoms are on each side?", options: ["1", "2", "3", "4"], correct: 1, explain: "2 on the left (O₂) and 2 on the right (2 × one O in each H₂O)." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.2.3" title="Modelling atoms in reactions" />
+      <p>When a reaction occurs, bonds between atoms break and new bonds form. The atoms themselves are never destroyed — they're simply rearranged into new combinations.</p>
+
+      <h3>Example: forming water</h3>
+      <Eq block>2H₂ + O₂ → 2H₂O</Eq>
+      <p>Before: 4 hydrogen atoms + 2 oxygen atoms. After: 4 hydrogen atoms + 2 oxygen atoms. Same atoms, new arrangement.</p>
+
+      <svg viewBox="0 0 360 140" style={{ width: '100%', maxWidth: 500, display: 'block', margin: '16px auto', background: 'var(--paper)', border: '1px solid var(--rule)', borderRadius: 6 }}>
+        {/* 2 H2 */}
+        <g>
+          <circle cx="30" cy="50" r="10" className="atom-H" strokeWidth="1.5" /><text x="30" y="50" className="atom-label" fill="var(--ink)">H</text>
+          <circle cx="50" cy="50" r="10" className="atom-H" strokeWidth="1.5" /><text x="50" y="50" className="atom-label" fill="var(--ink)">H</text>
+          <line x1="40" y1="50" x2="40" y2="50" stroke="var(--ink-mute)" />
+          <circle cx="30" cy="85" r="10" className="atom-H" strokeWidth="1.5" /><text x="30" y="85" className="atom-label" fill="var(--ink)">H</text>
+          <circle cx="50" cy="85" r="10" className="atom-H" strokeWidth="1.5" /><text x="50" y="85" className="atom-label" fill="var(--ink)">H</text>
+        </g>
+        <text x="75" y="72" fontSize="20" fill="var(--ink-mute)">+</text>
+        {/* O2 */}
+        <circle cx="110" cy="60" r="14" className="atom-O" strokeWidth="1.5" /><text x="110" y="60" className="atom-label">O</text>
+        <circle cx="138" cy="60" r="14" className="atom-O" strokeWidth="1.5" /><text x="138" y="60" className="atom-label">O</text>
+        <text x="170" y="72" fontSize="22" fill="var(--ink-mute)">→</text>
+        {/* 2 H2O */}
+        <g transform="translate(210, 40)">
+          <circle cx="20" cy="20" r="14" className="atom-O" strokeWidth="1.5" /><text x="20" y="20" className="atom-label">O</text>
+          <circle cx="5" cy="5" r="9" className="atom-H" strokeWidth="1.5" /><text x="5" y="5" className="atom-label" fill="var(--ink)">H</text>
+          <circle cx="35" cy="5" r="9" className="atom-H" strokeWidth="1.5" /><text x="35" y="5" className="atom-label" fill="var(--ink)">H</text>
+        </g>
+        <g transform="translate(280, 40)">
+          <circle cx="20" cy="20" r="14" className="atom-O" strokeWidth="1.5" /><text x="20" y="20" className="atom-label">O</text>
+          <circle cx="5" cy="5" r="9" className="atom-H" strokeWidth="1.5" /><text x="5" y="5" className="atom-label" fill="var(--ink)">H</text>
+          <circle cx="35" cy="5" r="9" className="atom-H" strokeWidth="1.5" /><text x="35" y="5" className="atom-label" fill="var(--ink)">H</text>
+        </g>
+      </svg>
+
+      <Callout type="key" title="This is the microscopic proof of mass conservation">
+        Every atom present before the reaction is present afterwards. Because atoms have mass, the total mass can't change.
+      </Callout>
+
+      <Quiz sectionId="6.2.3" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.2.3" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_2_4({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "A + B → AB is the general form of which reaction type?", options: ["Synthesis", "Decomposition", "Displacement", "Neutralisation"], correct: 0, explain: "Synthesis combines two or more reactants into one product." },
+    { q: "What are the two products of every neutralisation reaction?", options: ["Salt and hydrogen", "Salt and water", "Water and oxygen", "Acid and base"], correct: 1, explain: "acid + base → salt + water." },
+    { q: "In a displacement reaction, which element replaces the other?", options: ["The less reactive one", "The more reactive one", "The larger atom", "The metal"], correct: 1, explain: "A more reactive element displaces a less reactive one from a compound." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.2.4" title="Synthesis, decomposition, displacement, neutralisation" />
+      <p>Four of the most important reaction types you must be able to recognise:</p>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14, margin: '16px 0' }}>
+        <div className="fact-card" style={{ borderLeft: '3px solid var(--green)' }}>
+          <div className="fact-label" style={{ color: 'var(--green)' }}>Synthesis</div>
+          <div style={{ fontFamily: 'var(--font-mono)', margin: '4px 0' }}>A + B → AB</div>
+          <div style={{ fontSize: '0.85rem', fontFamily: 'var(--font-sans)' }}>2Mg + O₂ → 2MgO. Often exothermic.</div>
+        </div>
+        <div className="fact-card" style={{ borderLeft: '3px solid var(--amber)' }}>
+          <div className="fact-label" style={{ color: 'var(--amber)' }}>Decomposition</div>
+          <div style={{ fontFamily: 'var(--font-mono)', margin: '4px 0' }}>AB → A + B</div>
+          <div style={{ fontSize: '0.85rem', fontFamily: 'var(--font-sans)' }}>CaCO₃ → CaO + CO₂. Usually needs energy input.</div>
+        </div>
+        <div className="fact-card" style={{ borderLeft: '3px solid var(--blue)' }}>
+          <div className="fact-label" style={{ color: 'var(--blue)' }}>Displacement</div>
+          <div style={{ fontFamily: 'var(--font-mono)', margin: '4px 0' }}>A + BC → AC + B</div>
+          <div style={{ fontSize: '0.85rem', fontFamily: 'var(--font-sans)' }}>Zn + CuSO₄ → ZnSO₄ + Cu. Often visible colour change.</div>
+        </div>
+        <div className="fact-card" style={{ borderLeft: '3px solid var(--violet)' }}>
+          <div className="fact-label" style={{ color: 'var(--violet)' }}>Neutralisation</div>
+          <div style={{ fontFamily: 'var(--font-mono)', margin: '4px 0' }}>acid + base → salt + water</div>
+          <div style={{ fontSize: '0.85rem', fontFamily: 'var(--font-sans)' }}>HCl + NaOH → NaCl + H₂O. pH moves to ~7.</div>
+        </div>
+      </div>
+
+      <ReactionClassifier />
+
+      <Quiz sectionId="6.2.4" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.2.4" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_2_5({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What does pH measure?", options: ["Temperature", "Acidity (H⁺ concentration)", "Mass of a substance", "Reaction rate"], correct: 1, explain: "pH is based on the concentration of hydrogen ions." },
+    { q: "What is the pH of pure water?", options: ["0", "7", "14", "It varies widely"], correct: 1, explain: "Pure water is neutral at pH 7." },
+    { q: "A solution of pH 3 is how much more acidic than pH 5?", options: ["2× more acidic", "10× more acidic", "100× more acidic", "1000× more acidic"], correct: 2, explain: "Each step is 10×, so pH 3 is 100× more acidic than pH 5." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.2.5" title="pH and common substances" />
+      <p><strong>pH</strong> measures how acidic or basic (alkaline) a solution is, based on the concentration of hydrogen ions (H⁺). The scale runs from 0 to 14:</p>
+      <ul>
+        <li>pH &lt; 7 → <strong>acidic</strong></li>
+        <li>pH = 7 → <strong>neutral</strong> (pure water)</li>
+        <li>pH &gt; 7 → <strong>basic / alkaline</strong></li>
+      </ul>
+      <Callout type="key" title="The scale is logarithmic">
+        Each whole-number step represents a <strong>tenfold</strong> change in acidity. pH 3 is 10× more acidic than pH 4, and 100× more than pH 5.
+      </Callout>
+
+      <PHExplorer />
+
+      <h3>Measuring pH</h3>
+      <ul>
+        <li><strong>Universal indicator</strong> — changes colour across the range, gives approximate pH.</li>
+        <li><strong>pH paper</strong> — quick, approximate.</li>
+        <li><strong>pH meter</strong> — electronic, precise numerical reading.</li>
+      </ul>
+
+      <Quiz sectionId="6.2.5" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.2.5" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_2_6({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What is the expected pH at exact neutralisation of a strong acid with a strong base?", options: ["0", "3", "7", "10"], correct: 2, explain: "Neutralisation produces a neutral salt solution at pH 7." },
+    { q: "Why does pH rise quickly near the equivalence point?", options: ["The base reacts much faster there", "Almost all acid has been consumed — any extra base raises pH sharply", "Water is created quickly", "A new reaction begins"], correct: 1, explain: "With barely any acid left, each drop of base has a big effect." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.2.6" title="Tracking pH during neutralisation" />
+      <p>When an acid is slowly neutralised by adding a base, the pH gradually rises. At the <strong>equivalence point</strong>, the pH changes rapidly, passing through 7. Beyond that, the solution becomes basic.</p>
+
+      <h3>A titration curve</h3>
+      <svg viewBox="0 0 320 180" style={{ width: '100%', maxWidth: 500, border: '1px solid var(--rule)', background: 'var(--paper)', borderRadius: 6, display: 'block', margin: '12px 0' }}>
+        <line x1="30" y1="150" x2="300" y2="150" stroke="var(--ink-faint)" />
+        <line x1="30" y1="10" x2="30" y2="150" stroke="var(--ink-faint)" />
+        {[0,2,4,6,8,10,12,14].map(p => {
+          const y = 150 - (p / 14) * 140;
+          return <line key={p} x1="30" y1={y} x2="300" y2={y} stroke="var(--rule)" strokeDasharray="1,3" />;
+        })}
+        {/* titration curve */}
+        <path d="M 30 145 Q 100 140 130 130 Q 160 115 165 70 Q 170 25 200 20 Q 270 15 300 15"
+              fill="none" stroke="var(--blue)" strokeWidth="2.5" />
+        <circle cx="165" cy="70" r="4" fill="var(--red)" />
+        <text x="175" y="75" fontSize="10" fill="var(--red)" fontFamily="var(--font-sans)">equivalence (pH 7)</text>
+        <text x="10" y="15" fontSize="9" fill="var(--ink-mute)">pH 14</text>
+        <text x="20" y="153" fontSize="9" fill="var(--ink-mute)">0</text>
+        <text x="140" y="170" fontSize="10" fill="var(--ink-mute)" fontFamily="var(--font-sans)">Volume of base added →</text>
+      </svg>
+
+      <h3>Indicators and their colours</h3>
+      <table className="notebook">
+        <thead><tr><th>Indicator</th><th>In acid</th><th>In base</th></tr></thead>
+        <tbody>
+          <tr><td>Universal indicator</td><td>Red → yellow</td><td>Blue → purple</td></tr>
+          <tr><td>Phenolphthalein</td><td>Colourless</td><td>Pink</td></tr>
+          <tr><td>Litmus</td><td>Red</td><td>Blue</td></tr>
+          <tr><td>Bromothymol blue</td><td>Yellow</td><td>Blue</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Applications</h3>
+      <ul>
+        <li>Antacids neutralising stomach acid</li>
+        <li>Treating acidic soils with lime (Ca(OH)₂)</li>
+        <li>Treating industrial wastewater before release</li>
+        <li>Laboratory titrations to measure unknown concentrations</li>
+      </ul>
+
+      <Quiz sectionId="6.2.6" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.2.6" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+Object.assign(window, { Section_6_2_1, Section_6_2_2, Section_6_2_3, Section_6_2_4, Section_6_2_5, Section_6_2_6 });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, SectionHead, Callout, SectionFooter, Eq, FactCard, Quiz, RateSandbox */
+
+function Section_6_3_1({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "According to collision theory, what THREE conditions are needed for a successful reaction?", options: ["Light, heat, pressure", "Particles collide, with enough energy, and correct orientation", "Catalyst, solvent, heat", "Mass, volume, time"], correct: 1, explain: "Collisions must have enough energy (activation energy) AND the right orientation." },
+    { q: "How does increasing surface area affect reaction rate?", options: ["Decreases it", "No effect", "Increases it — more particles exposed to collisions", "Only matters for gases"], correct: 2, explain: "Powder reacts faster than a lump because more particles are exposed." },
+    { q: "What does a catalyst do?", options: ["Gets used up during the reaction", "Slows the reaction down", "Lowers the activation energy, speeding the reaction up without being consumed", "Changes the product"], correct: 2, explain: "Catalysts lower activation energy so more collisions are successful." },
+    { q: "A rule of thumb: a 10°C temperature rise typically does what to reaction rate?", options: ["Halves it", "Approximately doubles it", "Has no effect", "Increases it tenfold"], correct: 1, explain: "A 10°C rise roughly doubles the rate in many reactions." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.3.1" title="Factors affecting reaction rate" />
+      <p>The <strong>rate of a chemical reaction</strong> is how quickly reactants are turned into products. Some reactions are explosive; others take years.</p>
+
+      <h3>Collision theory</h3>
+      <p>For a reaction to happen, particles must:</p>
+      <ol>
+        <li>Collide with one another.</li>
+        <li>Collide with enough energy (the <strong>activation energy</strong>).</li>
+        <li>Collide with the correct orientation.</li>
+      </ol>
+      <p>Anything that increases the frequency or energy of successful collisions speeds the reaction up.</p>
+
+      <RateSandbox />
+
+      <h3>The four factors</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14, margin: '16px 0' }}>
+        <div className="fact-card"><div className="fact-label">1. Concentration</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.88rem' }}>More particles per volume → more collisions per second.</div></div>
+        <div className="fact-card"><div className="fact-label">2. Surface area</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.88rem' }}>Powder exposes more particles than a lump.</div></div>
+        <div className="fact-card"><div className="fact-label">3. Temperature</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.88rem' }}>Faster particles collide more often and harder.</div></div>
+        <div className="fact-card"><div className="fact-label">4. Catalyst</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.88rem' }}>Lowers activation energy — more successful collisions.</div></div>
+      </div>
+
+      <h3>Measuring rate</h3>
+      <ul>
+        <li>Volume of gas produced over time</li>
+        <li>Mass lost over time (if a gas escapes)</li>
+        <li>Time for a precipitate to obscure a mark underneath</li>
+        <li>Colour change with a colorimeter</li>
+      </ul>
+
+      <Quiz sectionId="6.3.1" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.3.1" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_3_2({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "Which variable is changed on purpose in an investigation?", options: ["Controlled variable", "Independent variable", "Dependent variable", "Random variable"], correct: 1, explain: "The independent variable is the one you deliberately change." },
+    { q: "What is a good hypothesis format?", options: ["A question", "An 'if…then…' prediction", "A list of observations", "A brand-new theory"], correct: 1, explain: "'If [IV changes], then [DV will change]' makes a testable prediction." },
+    { q: "Why should you repeat experiments?", options: ["It wastes time", "To check reliability and reduce random error", "To change the hypothesis", "Only if the first result is wrong"], correct: 1, explain: "Repeating helps distinguish a real effect from random variation." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.3.2" title="Designing a scientific investigation" />
+      <p>A good scientific investigation is based on a <strong>testable, measurable hypothesis</strong> predicting a cause-and-effect relationship. Control every variable except the one being tested.</p>
+
+      <h3>Key elements</h3>
+      <table className="notebook">
+        <thead><tr><th>Element</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td>Aim</td><td>Clear statement of what you're testing.</td></tr>
+          <tr><td>Hypothesis</td><td>Testable 'if…then…' prediction.</td></tr>
+          <tr><td>Independent variable</td><td>The factor you deliberately change.</td></tr>
+          <tr><td>Dependent variable</td><td>What you measure.</td></tr>
+          <tr><td>Controlled variables</td><td>Everything else held constant.</td></tr>
+          <tr><td>Method</td><td>Clear, repeatable steps.</td></tr>
+          <tr><td>Results</td><td>Data in a table and a graph.</td></tr>
+          <tr><td>Discussion</td><td>Explain results using scientific ideas.</td></tr>
+          <tr><td>Conclusion</td><td>Was the hypothesis supported?</td></tr>
+        </tbody>
+      </table>
+
+      <Callout type="exp" title="Example hypotheses">
+        <ul style={{ margin: 0 }}>
+          <li>"If the temperature of the acid is increased, then the rate of reaction between Mg and acid will increase."</li>
+          <li>"If the concentration of the acid is doubled, then the time taken for the reaction to finish will be halved."</li>
+          <li>"If the surface area of marble chips is increased, then the rate of CO₂ production will increase."</li>
+        </ul>
+      </Callout>
+
+      <h3>Good graphs</h3>
+      <ul>
+        <li>Clear title</li>
+        <li>Axes labelled with units (independent on x, dependent on y)</li>
+        <li>Appropriate scale</li>
+        <li>Accurately plotted points with a line of best fit</li>
+      </ul>
+
+      <Quiz sectionId="6.3.2" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.3.2" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+Object.assign(window, { Section_6_3_1, Section_6_3_2 });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, SectionHead, Callout, SectionFooter, Eq, FactCard, Quiz, HalfLifeViz, DecayBuilder, FissionFusionDiagram */
+
+function Section_6_4_1({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "About how long ago did the Big Bang occur?", options: ["4.5 billion years", "13.8 billion years", "100 million years", "380,000 years"], correct: 1, explain: "Current estimate is ~13.8 billion years." },
+    { q: "Which TWO elements were produced in the largest amounts during Big Bang nucleosynthesis?", options: ["Carbon and oxygen", "Hydrogen and helium", "Iron and nickel", "Lithium and beryllium"], correct: 1, explain: "~75% hydrogen, ~25% helium with trace lithium/beryllium." },
+    { q: "Where are elements heavier than lithium formed?", options: ["In the Big Bang", "Inside stars and supernovae", "In Earth's core", "In nuclear reactors on Earth"], correct: 1, explain: "Stellar nucleosynthesis — and supernovae for elements heavier than iron." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.4.1" title="Formation of the first elements" />
+      <p>The <strong>Big Bang theory</strong> is the leading scientific explanation for how the universe began — around 13.8 billion years ago, all matter and energy was in an extremely hot, dense point that rapidly expanded.</p>
+
+      <h3>Timeline</h3>
+      <table className="notebook">
+        <thead><tr><th>Time after Big Bang</th><th>Event</th></tr></thead>
+        <tbody>
+          <tr><td>&lt; 1 second</td><td>Quarks combine to form protons and neutrons.</td></tr>
+          <tr><td>3–20 minutes</td><td><strong>Big Bang nucleosynthesis</strong> — first nuclei form. ~75% H, ~25% He, traces of Li & Be.</td></tr>
+          <tr><td>~380,000 years</td><td>Universe cools enough for electrons to bind to nuclei. Neutral atoms form.</td></tr>
+          <tr><td>~150 million years</td><td>First stars ignite. Stellar nucleosynthesis begins making heavier elements.</td></tr>
+          <tr><td>Ongoing</td><td>Supernovae forge elements heavier than iron.</td></tr>
+        </tbody>
+      </table>
+
+      <Callout type="key" title="We are made of stardust">
+        The carbon, oxygen, iron and calcium in your body were all forged inside stars that died long before the Sun and Earth formed.
+      </Callout>
+
+      <Quiz sectionId="6.4.1" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.4.1" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_4_2({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What force holds protons and neutrons together in the nucleus?", options: ["Gravity", "Electrostatic force", "Strong nuclear force", "Magnetic force"], correct: 2, explain: "The strong nuclear force overcomes proton-proton repulsion." },
+    { q: "Why are all elements with more than 83 protons radioactive?", options: ["They have too few electrons", "The strong force can't hold such a large nucleus together stably", "They are too small", "They are missing neutrons"], correct: 1, explain: "Too many protons mean repulsion outweighs the strong force at those sizes." },
+    { q: "Which is NOT a type of radiation from unstable nuclei?", options: ["Alpha", "Beta", "Gamma", "Delta"], correct: 3, explain: "The three are alpha, beta and gamma." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.4.2" title="Conditions for nuclear instability" />
+      <p>An atom's nucleus is held together by the <strong>strong nuclear force</strong>, while protons repel each other electrically. A nucleus is stable when these forces balance.</p>
+
+      <h3>Conditions that cause instability</h3>
+      <ul>
+        <li>Too many neutrons vs protons</li>
+        <li>Too few neutrons vs protons</li>
+        <li>Too many total nucleons — every element with more than 83 protons has unstable isotopes</li>
+        <li>The proton-to-neutron ratio falls outside the 'band of stability'</li>
+      </ul>
+
+      <h3>Radioactive decay</h3>
+      <p>Unstable nuclei decay to become more stable, emitting radiation:</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14 }}>
+        <div className="fact-card"><div className="fact-label">Alpha (α)</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.88rem' }}>A helium nucleus: 2 protons + 2 neutrons.</div></div>
+        <div className="fact-card"><div className="fact-label">Beta (β)</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.88rem' }}>A high-energy electron ejected from the nucleus.</div></div>
+        <div className="fact-card"><div className="fact-label">Gamma (γ)</div><div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.88rem' }}>High-energy electromagnetic radiation.</div></div>
+      </div>
+
+      <h3>Common radioisotopes</h3>
+      <table className="notebook">
+        <thead><tr><th>Isotope</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Carbon-14</td><td>Dating ancient artefacts</td></tr>
+          <tr><td>Uranium-235</td><td>Nuclear power</td></tr>
+          <tr><td>Iodine-131</td><td>Medical treatments</td></tr>
+          <tr><td>Cobalt-60</td><td>Radiotherapy</td></tr>
+        </tbody>
+      </table>
+
+      <Quiz sectionId="6.4.2" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.4.2" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_4_3({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "By how much does the mass number change during alpha decay?", options: ["Decreases by 2", "Decreases by 4", "Stays the same", "Increases by 4"], correct: 1, explain: "Alpha decay ejects a helium nucleus: mass −4, atomic number −2." },
+    { q: "Beta decay: what happens to the atomic number?", options: ["Decreases by 1", "Stays the same", "Increases by 1", "Decreases by 2"], correct: 2, explain: "A neutron → proton + electron; the nucleus gains one proton." },
+    { q: "Does gamma emission alone change the atomic number?", options: ["Yes, by 1", "Yes, by 2", "No — only energy is released", "Yes, by 4"], correct: 2, explain: "Gamma is electromagnetic radiation; no protons/neutrons move." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.4.3" title="Alpha and beta nuclear reactions" />
+      <p>In a nuclear equation, the top number is the <strong>mass number</strong> (protons + neutrons) and the bottom is the <strong>atomic number</strong> (protons). Both must balance on each side of the arrow.</p>
+
+      <h3>Alpha decay</h3>
+      <p>A helium nucleus is ejected. Mass number −4, atomic number −2.</p>
+      <Eq block>²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He</Eq>
+
+      <h3>Beta decay</h3>
+      <p>A neutron converts into a proton and an electron; the electron is ejected. Mass number unchanged, atomic number +1.</p>
+      <Eq block>¹⁴₆C → ¹⁴₇N + ⁻¹₀e</Eq>
+
+      <DecayBuilder />
+
+      <Quiz sectionId="6.4.3" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.4.3" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_4_4({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What is half-life?", options: ["Half the age of a sample", "The time for half the atoms in a sample to decay", "Half the total radioactivity", "The time a radioactive source is useful"], correct: 1, explain: "Half-life is the time for half of the radioactive atoms to decay." },
+    { q: "A sample has 1000 radioactive atoms and half-life 10 y. How many remain after 30 years?", options: ["500", "250", "125", "0"], correct: 2, explain: "After 3 half-lives: 1000 → 500 → 250 → 125." },
+    { q: "Why is carbon-14 good for dating ancient wood but NOT rocks?", options: ["Its half-life (5,730 y) is too short for rock-age timescales", "It doesn't exist in rocks", "Rocks don't contain any carbon", "It reacts too fast in rocks"], correct: 0, explain: "After ~50,000 years, almost no C-14 is left to measure." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.4.4" title="Half-life" />
+      <p>The <strong>half-life</strong> of a radioactive isotope is the time for half of the atoms in a sample to undergo radioactive decay. Each isotope has its own characteristic half-life — from fractions of a second to billions of years.</p>
+
+      <HalfLifeViz />
+
+      <h3>Example half-lives</h3>
+      <table className="notebook">
+        <thead><tr><th>Isotope</th><th>Half-life</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Polonium-214</td><td>0.000164 s</td><td>Research</td></tr>
+          <tr><td>Iodine-131</td><td>8 days</td><td>Medical treatments</td></tr>
+          <tr><td>Cobalt-60</td><td>5.27 years</td><td>Radiotherapy</td></tr>
+          <tr><td>Carbon-14</td><td>5,730 years</td><td>Dating artefacts</td></tr>
+          <tr><td>Uranium-235</td><td>704 million years</td><td>Nuclear power</td></tr>
+          <tr><td>Uranium-238</td><td>4.5 billion years</td><td>Dating rocks</td></tr>
+        </tbody>
+      </table>
+
+      <Callout type="key" title="The decay curve never quite reaches zero">
+        Each half-life cuts the remaining amount in half, so the amount gets very small but, in theory, never vanishes entirely.
+      </Callout>
+
+      <Quiz sectionId="6.4.4" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.4.4" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_4_5({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "Which radioisotope is most commonly used in medical imaging?", options: ["Cobalt-60", "Technetium-99m", "Carbon-14", "Uranium-235"], correct: 1, explain: "Tc-99m is the workhorse of diagnostic nuclear medicine." },
+    { q: "Why are short half-lives preferred for diagnostic medical isotopes?", options: ["They are cheaper", "Radiation doesn't linger in the body", "They glow brighter", "Easier to transport"], correct: 1, explain: "Short half-life means the activity drops off quickly after the scan." },
+    { q: "What is americium-241 used for in homes?", options: ["X-ray machines", "Smoke detectors", "Microwaves", "Wi-fi routers"], correct: 1, explain: "Am-241 alpha radiation ionises air, allowing smoke to be detected." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.4.5" title="Radioisotopes in society" />
+      <p>Radioisotopes have many important uses — but every application requires careful management of risks.</p>
+
+      <h3>Medicine</h3>
+      <ul>
+        <li><strong>Diagnosis:</strong> Technetium-99m for imaging of cancers, heart disease, bone disorders.</li>
+        <li><strong>Treatment:</strong> Cobalt-60 and iodine-131 in radiotherapy to kill cancer cells.</li>
+        <li><strong>Sterilisation:</strong> Gamma radiation sterilises medical equipment without heat.</li>
+      </ul>
+
+      <h3>Industry</h3>
+      <ul>
+        <li>Thickness gauges — beta/gamma sources measure paper, plastic or metal sheets.</li>
+        <li>Non-destructive testing — inspect welds, pipes and castings for internal defects.</li>
+        <li>Food preservation — irradiation kills bacteria, insects and parasites.</li>
+        <li>Smoke detectors — americium-241.</li>
+      </ul>
+
+      <h3>Environmental monitoring</h3>
+      <ul>
+        <li>Tracers to follow water flow, pollution or leaks in underground pipes</li>
+        <li>Measuring erosion rates and sediment movement</li>
+        <li>Monitoring greenhouse gas sources</li>
+      </ul>
+
+      <Callout type="warn" title="The trade-off">
+        Radiation damages cells. Benefits must be weighed against risks via strict regulation, training, monitoring, and safe disposal.
+      </Callout>
+
+      <Quiz sectionId="6.4.5" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.4.5" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_4_6({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "What is nuclear fission?", options: ["Joining two small nuclei", "Splitting a large unstable nucleus", "Ejecting an electron", "Emitting gamma radiation"], correct: 1, explain: "Fission = splitting. U-235 is a common fuel." },
+    { q: "Where does nuclear fusion occur naturally?", options: ["Nuclear power stations", "Smoke detectors", "Stars like the Sun", "Uranium mines"], correct: 2, explain: "Stars fuse hydrogen into helium in their cores." },
+    { q: "Why is fusion not yet used for commercial electricity?", options: ["It produces too much waste", "Extreme temperatures and pressures are needed, and they're hard to sustain", "It's illegal", "There is no fuel for it"], correct: 1, explain: "Sustained fusion requires millions of degrees — still a major engineering challenge." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.4.6" title="Fission and fusion" />
+
+      <h3>Nuclear fission</h3>
+      <p>Splitting a large, unstable nucleus into two smaller nuclei. Releases huge energy and extra neutrons.</p>
+      <Eq block>¹n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹n + energy</Eq>
+
+      <h3>Nuclear fusion</h3>
+      <p>Joining two small nuclei into a larger one. Requires extreme temperatures and pressures.</p>
+      <Eq block>²₁H + ³₁H → ⁴₂He + ¹n + energy</Eq>
+
+      <FissionFusionDiagram />
+
+      <h3>Side-by-side</h3>
+      <table className="notebook">
+        <thead><tr><th>Feature</th><th>Fission</th><th>Fusion</th></tr></thead>
+        <tbody>
+          <tr><td>Process</td><td>Split a large nucleus</td><td>Join two small nuclei</td></tr>
+          <tr><td>Fuel</td><td>U-235, Pu-239</td><td>Deuterium, tritium</td></tr>
+          <tr><td>Conditions</td><td>Neutron trigger, room temp</td><td>Millions of °C & huge pressure</td></tr>
+          <tr><td>Waste</td><td>Long-lived radioactive</td><td>Very little long-lived</td></tr>
+          <tr><td>In use?</td><td>Yes, power stations</td><td>Research & weapons only</td></tr>
+        </tbody>
+      </table>
+
+      <Quiz sectionId="6.4.6" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.4.6" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+function Section_6_4_7({ nav, done, toggle, scores, setScores }) {
+  const questions = [
+    { q: "Why are nuclear power stations considered low-emission during operation?", options: ["They use no fuel", "They emit almost no greenhouse gases while generating electricity", "They release no radiation", "They only operate during daylight"], correct: 1, explain: "Fission produces heat without burning — no CO₂ at the point of generation." },
+    { q: "High-level nuclear waste remains hazardous for…", options: ["A few years", "A few decades", "Tens of thousands of years", "Milliseconds"], correct: 2, explain: "Spent fuel must be shielded and stored for very long time-scales." },
+    { q: "What is decommissioning?", options: ["Starting a power station", "Importing uranium", "Safely shutting down and dismantling an old plant", "Switching to a new fuel"], correct: 2, explain: "Decommissioning is the expensive, decades-long end-of-life process." },
+  ];
+  return (
+    <>
+      <SectionHead id="6.4.7" title="Environmental impact of nuclear reactions" />
+
+      <h3>1. Mining and processing uranium</h3>
+      <p>Open-pit or underground mining causes habitat destruction, dust, and can contaminate groundwater with radioactive material. Uranium must be milled and enriched — both energy-hungry steps.</p>
+
+      <h3>2. Construction</h3>
+      <p>Large amounts of concrete and steel, producing CO₂. But once operating, nuclear releases almost no greenhouse gases.</p>
+
+      <h3>3. Operation</h3>
+      <p>Very low GHG emissions. Uses large volumes of water for cooling (may warm local rivers). Small but real risk of accidents (e.g. <strong>Chernobyl 1986</strong>, <strong>Fukushima 2011</strong>).</p>
+
+      <h3>4. Nuclear waste</h3>
+      <table className="notebook">
+        <thead><tr><th>Level</th><th>Example</th><th>Concern</th></tr></thead>
+        <tbody>
+          <tr><td>Low</td><td>Protective clothing, tools</td><td>Decays within decades</td></tr>
+          <tr><td>Intermediate</td><td>Reactor parts</td><td>Shielding for centuries</td></tr>
+          <tr><td>High</td><td>Spent fuel rods</td><td>Tens of thousands of years</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5. Decommissioning</h3>
+      <p>After ~40–60 years of service, a plant must be safely dismantled. This is expensive and can take decades.</p>
+
+      <Callout type="warn" title="Balancing benefits and impacts">
+        Very low carbon at the point of generation, but long-term waste, accident risk and mining impacts must be managed through strict regulation and careful site selection.
+      </Callout>
+
+      <Quiz sectionId="6.4.7" questions={questions} setScores={setScores} scores={scores} />
+      <SectionFooter sectionId="6.4.7" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+Object.assign(window, { Section_6_4_1, Section_6_4_2, Section_6_4_3, Section_6_4_4, Section_6_4_5, Section_6_4_6, Section_6_4_7 });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, SectionHead, Callout, SectionFooter, Eq, FactCard, Quiz */
+
+function Section_6_5_1({ nav, done, toggle, scores, setScores }) {
+  const [active, setActive] = React.useState(0);
+  const cases = [
+    {
+      id: 'haber',
+      name: 'The Haber Process',
+      category: 'Chemical',
+      product: 'Ammonia (NH₃) for fertilisers',
+      eq: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g)',
+      materials: 'Nitrogen (from air), hydrogen (from natural gas).',
+      conditions: '200 atm, ~450°C, iron catalyst.',
+      uses: 'Agricultural fertilisers, explosives, nylon — feeds roughly half the world\'s population.',
+      impacts: 'Very energy-intensive; hydrogen is usually made from fossil fuels, producing CO₂. Runoff of nitrogen fertilisers causes waterway eutrophication.',
+      benefits: 'Dramatically increases food production; supports global food security.',
+    },
+    {
+      id: 'steel',
+      name: 'Iron and steel production',
+      category: 'Chemical',
+      product: 'Iron and steel for construction, vehicles, tools',
+      eq: 'Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g)',
+      materials: 'Iron ore, coke (carbon), limestone.',
+      conditions: 'Blast furnace at ~1500°C.',
+      uses: 'Buildings, bridges, cars, appliances, rail.',
+      impacts: 'Very high CO₂ emissions (one of the world\'s largest industrial emitters). Mining disrupts land.',
+      benefits: 'Essential material for modern infrastructure and transport.',
+    },
+    {
+      id: 'nuclear',
+      name: 'Nuclear electricity (fission)',
+      category: 'Nuclear',
+      product: 'Electricity',
+      eq: '¹n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹n + energy',
+      materials: 'Enriched uranium-235.',
+      conditions: 'Controlled chain reaction in a reactor core.',
+      uses: '~10% of world electricity. Low-carbon baseload power.',
+      impacts: 'Long-lived radioactive waste; accident risk (Chernobyl, Fukushima); mining impacts.',
+      benefits: 'Very low greenhouse gas emissions at the point of generation. High energy density.',
+    },
+    {
+      id: 'tc99m',
+      name: 'Medical radioisotopes',
+      category: 'Nuclear',
+      product: 'Technetium-99m for medical scans',
+      eq: '⁹⁹Mo → ⁹⁹ᵐTc + ⁻¹₀e',
+      materials: 'Molybdenum-99 produced in research reactors.',
+      conditions: 'Short half-life (~6 h) — used rapidly after production.',
+      uses: 'Millions of diagnostic imaging scans per year (cancer, heart, bone).',
+      impacts: 'Small but real exposure to patients and staff; careful waste handling.',
+      benefits: 'Saves lives through early diagnosis of serious disease.',
+    },
+  ];
+  const c = cases[active];
+  return (
+    <>
+      <SectionHead id="6.5.1" title="Industrial reactions case study" />
+      <p>Chemical and nuclear reactions are used in industry to produce many everyday products — from fertilisers and steel, to medicines and electricity. Pick a case study below.</p>
+
+      <div className="row" style={{ margin: '16px 0', gap: 6, flexWrap: 'wrap' }}>
+        {cases.map((cc, i) => (
+          <button key={cc.id} className={"btn small " + (i === active ? 'primary' : '')} onClick={() => setActive(i)}>
+            {cc.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="interactive">
+        <div className="interactive-head">
+          <span className="interactive-title">{c.name} · {c.category}</span>
+          <span className="interactive-badge">Case study</span>
+        </div>
+        <h3 style={{ marginTop: 0 }}>{c.product}</h3>
+        <div className="eq-block">{c.eq}</div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, marginTop: 16 }}>
+          <div>
+            <h4>Raw materials</h4>
+            <p style={{ fontSize: '0.92rem' }}>{c.materials}</p>
+          </div>
+          <div>
+            <h4>Conditions</h4>
+            <p style={{ fontSize: '0.92rem' }}>{c.conditions}</p>
+          </div>
+          <div>
+            <h4>Industrial uses</h4>
+            <p style={{ fontSize: '0.92rem' }}>{c.uses}</p>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 12 }}>
+          <div className="callout exp" style={{ marginTop: 0 }}>
+            <strong style={{ color: 'var(--green)' }}>Benefits</strong>
+            <div style={{ fontSize: '0.9rem', marginTop: 4 }}>{c.benefits}</div>
+          </div>
+          <div className="callout warn" style={{ marginTop: 0 }}>
+            <strong style={{ color: 'var(--red)' }}>Considerations</strong>
+            <div style={{ fontSize: '0.9rem', marginTop: 4 }}>{c.impacts}</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Evaluate any industrial reaction on these factors</h3>
+      <ul>
+        <li>Raw materials used and their availability</li>
+        <li>Energy required and where it comes from</li>
+        <li>Conditions needed (temperature, pressure, catalysts)</li>
+        <li>Products and by-products</li>
+        <li>Economic cost and value of the final product</li>
+        <li>Environmental impacts at every stage</li>
+        <li>Social benefits and considerations</li>
+      </ul>
+
+      <SectionFooter sectionId="6.5.1" done={done} toggle={toggle} nav={nav} />
+    </>
+  );
+}
+
+Object.assign(window, { Section_6_5_1 });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, SectionHead, GLOSSARY */
+
+function Glossary({ nav }) {
+  const [flipped, setFlipped] = React.useState({});
+  const [query, setQuery] = React.useState('');
+  const filtered = GLOSSARY.filter(g =>
+    g.term.toLowerCase().includes(query.toLowerCase()) ||
+    g.def.toLowerCase().includes(query.toLowerCase())
+  );
+  return (
+    <>
+      <div className="chapter-header" style={{ borderTopColor: 'var(--ink)' }}>
+        <div className="chapter-eyebrow" style={{ color: 'var(--ink-mute)' }}>Reference</div>
+        <h1 className="chapter-title">Glossary & flashcards</h1>
+        <p className="chapter-intro">Tap any card to reveal its definition. {GLOSSARY.length} key terms from across the unit.</p>
+      </div>
+
+      <div className="row" style={{ marginBottom: 20 }}>
+        <input type="text" placeholder="Search terms…" value={query} onChange={e => setQuery(e.target.value)}
+               style={{ flex: 1, padding: '8px 12px', fontSize: '0.95rem', fontFamily: 'var(--font-sans)' }} />
+        <button className="btn" onClick={() => setFlipped({})}>Hide all answers</button>
+        <button className="btn" onClick={() => setFlipped(Object.fromEntries(GLOSSARY.map((_,i) => [i, true])))}>Show all</button>
+      </div>
+
+      <div className="card-grid">
+        {filtered.map((g, origIdx) => {
+          const i = GLOSSARY.indexOf(g);
+          return (
+            <div key={i} className={"flash-card " + (flipped[i] ? 'flipped' : '')}
+                 onClick={() => setFlipped(f => ({ ...f, [i]: !f[i] }))}>
+              <div className="flash-inner">
+                <div className="flash-face">
+                  <div className="flash-term">{g.term}</div>
+                  <div className="flash-hint">Tap to reveal</div>
+                </div>
+                <div className="flash-face back">
+                  <div className="flash-def">{g.def}</div>
+                  <div className="flash-hint" style={{ marginTop: 'auto' }}>{g.term}</div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{ marginTop: 32 }}>
+        <button className="btn ghost" onClick={() => nav('home')}>← Back to home</button>
+      </div>
+    </>
+  );
+}
+
+Object.assign(window, { Glossary });
+
+</script>
+
+<script type="text/babel" data-presets="env,react">
+/* global React, ReactDOM, COURSE, FLAT_SECTIONS, useProgress, useQuizScores, useRoute,
+   Sidebar, ChapterHeader, TweaksPanel, Glossary,
+   Section_6_1_1, Section_6_1_2, Section_6_1_3,
+   Section_6_2_1, Section_6_2_2, Section_6_2_3, Section_6_2_4, Section_6_2_5, Section_6_2_6,
+   Section_6_3_1, Section_6_3_2,
+   Section_6_4_1, Section_6_4_2, Section_6_4_3, Section_6_4_4, Section_6_4_5, Section_6_4_6, Section_6_4_7,
+   Section_6_5_1 */
+
+const SECTION_COMPONENTS = {
+  "6.1.1": Section_6_1_1, "6.1.2": Section_6_1_2, "6.1.3": Section_6_1_3,
+  "6.2.1": Section_6_2_1, "6.2.2": Section_6_2_2, "6.2.3": Section_6_2_3, "6.2.4": Section_6_2_4, "6.2.5": Section_6_2_5, "6.2.6": Section_6_2_6,
+  "6.3.1": Section_6_3_1, "6.3.2": Section_6_3_2,
+  "6.4.1": Section_6_4_1, "6.4.2": Section_6_4_2, "6.4.3": Section_6_4_3, "6.4.4": Section_6_4_4, "6.4.5": Section_6_4_5, "6.4.6": Section_6_4_6, "6.4.7": Section_6_4_7,
+  "6.5.1": Section_6_5_1,
+};
+
+function Home({ nav, done }) {
+  const total = FLAT_SECTIONS.length;
+  const completed = FLAT_SECTIONS.filter(s => done[s.id]).length;
+  return (
+    <>
+      <div className="home-hero">
+        <div className="home-eyebrow">NSW Year 10 Science · Topic 6</div>
+        <h1 className="home-title">Chemical Reactions</h1>
+        <p className="home-lede">
+          From why mass is never lost, to how stars forge the atoms in your body — an interactive walk through
+          the chemistry and physics of reactions.
+        </p>
+      </div>
+
+      <div className="row" style={{ marginBottom: 20 }}>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: '0.9rem', color: 'var(--ink-mute)' }}>
+          Your progress · <strong style={{ color: 'var(--ink)' }}>{completed} of {total}</strong> sections complete
+        </div>
+        <span className="spacer" />
+        <button className="btn" onClick={() => nav('glossary')}>Glossary & flashcards →</button>
+      </div>
+
+      <h4 style={{ marginTop: 32 }}>Chapters</h4>
+      <div className="chapter-grid">
+        {COURSE.chapters.map(ch => {
+          const chDone = ch.sections.filter(s => done[s.id]).length;
+          return (
+            <div key={ch.id} className="chapter-card" style={{ '--chapter-hue': ch.hue, borderTopColor: ch.hue }}
+                 onClick={() => nav(ch.id)}>
+              <div className="num" style={{ color: ch.hue }}>Chapter {ch.num}</div>
+              <div className="title">{ch.title}</div>
+              <div className="desc">{ch.blurb}</div>
+              <div className="meta">
+                <span>{ch.sections.length} sections</span>
+                <span>{chDone}/{ch.sections.length} done</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="callout note" style={{ marginTop: 40 }}>
+        <h4 style={{ marginTop: 0 }}>How to use this site</h4>
+        <p style={{ margin: '6px 0' }}>Use the left sidebar to jump between sections. Every topic has explanations, at least one <strong>interactive</strong>, and a short <strong>quiz</strong>. Your progress is saved in this browser.</p>
+        <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-mute)' }}>Tip: press <span className="kbd">Ctrl/Cmd + P</span> from any section to print a clean worksheet version.</p>
+      </div>
+    </>
+  );
+}
+
+function ChapterOverview({ chapter, nav, done }) {
+  return (
+    <>
+      <ChapterHeader chapter={chapter} />
+      <h4>Sections in this chapter</h4>
+      <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+        {chapter.sections.map(s => (
+          <div key={s.id} className="chapter-card" style={{ '--chapter-hue': chapter.hue, borderTopColor: chapter.hue, padding: '14px 18px' }}
+               onClick={() => nav(s.id)}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <div className="num" style={{ color: chapter.hue, fontSize: '0.78rem' }}>§ {s.id}</div>
+                <div className="title" style={{ fontSize: '1.05rem', margin: '2px 0 0' }}>{s.title}</div>
+              </div>
+              <div style={{ color: done[s.id] ? 'var(--green)' : 'var(--ink-faint)', fontSize: '1.1rem' }}>
+                {done[s.id] ? '✓' : '→'}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function App() {
+  const [route, nav] = useRoute();
+  const { done, toggle, mark } = useProgress();
+  const [scores, setScores] = useQuizScores();
+
+  // Tweaks
+  const tweakDefaults = React.useMemo(() => {
+    try {
+      const raw = document.getElementById('tweak-defaults').textContent;
+      const m = raw.match(/\/\*EDITMODE-BEGIN\*\/([\s\S]*?)\/\*EDITMODE-END\*\//);
+      return m ? JSON.parse(m[1]) : { theme: 'light', font: 'serif' };
+    } catch (e) { return { theme: 'light', font: 'serif' }; }
+  }, []);
+  const [tweaks, setTweaks] = React.useState(() => {
+    try { return { ...tweakDefaults, ...JSON.parse(localStorage.getItem('cr-tweaks') || '{}') }; }
+    catch (e) { return tweakDefaults; }
+  });
+  React.useEffect(() => {
+    document.documentElement.setAttribute('data-theme', tweaks.theme);
+    document.documentElement.setAttribute('data-font', tweaks.font);
+    localStorage.setItem('cr-tweaks', JSON.stringify(tweaks));
+  }, [tweaks]);
+
+  // Render content
+  let content;
+  if (route === 'home') content = <Home nav={nav} done={done} />;
+  else if (route === 'glossary') content = <Glossary nav={nav} />;
+  else if (/^6\.\d+$/.test(route)) {
+    const ch = COURSE.chapters.find(c => c.id === route);
+    content = ch ? <ChapterOverview chapter={ch} nav={nav} done={done} /> : <Home nav={nav} done={done} />;
+  } else if (SECTION_COMPONENTS[route]) {
+    const chapter = COURSE.chapters.find(c => c.sections.some(s => s.id === route));
+    const Comp = SECTION_COMPONENTS[route];
+    content = (
+      <>
+        {chapter && <ChapterHeader chapter={chapter} />}
+        <Comp nav={nav} done={done} toggle={toggle} scores={scores} setScores={setScores} />
+      </>
+    );
+  } else {
+    content = <Home nav={nav} done={done} />;
+  }
+
+  return (
+    <div className="app">
+      <Sidebar route={route} nav={nav} done={done} />
+      <main className="content">{content}</main>
+      <TweaksPanel tweaks={tweaks} setTweaks={setTweaks} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+
+</body>
+</html>

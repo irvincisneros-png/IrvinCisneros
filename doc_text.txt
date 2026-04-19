@@ -1,0 +1,1245 @@
+ 
+
+Name: _______________________________
+Class: _______________________________
+
+6.1 Law of conservation of mass
+6.1.1 Explain the meaning of the law of conservation of mass
+
+What is the law of conservation of mass?
+The law of conservation of mass states that mass cannot be created or destroyed in a chemical reaction. This means that the total mass of the reactants (the substances that react) must equal the total mass of the products (the substances that are produced) in any chemical reaction.
+This fundamental law was first formulated by the French chemist Antoine Lavoisier in 1789 and is one of the cornerstones of modern chemistry.
+Understanding the law in a chemical reaction
+During a chemical reaction, atoms are rearranged to form new substances, but no atoms are created or lost. The atoms in the reactants are simply reorganised into different combinations to form the products.
+For example, when hydrogen reacts with oxygen to form water:
+    2H₂ + O₂ → 2H₂O
+The total mass of hydrogen and oxygen used (reactants) is equal to the mass of water produced (product). No mass is lost or gained.
+Key points to remember
+Atoms are not created or destroyed during a chemical reaction.
+The number of each type of atom is the same on both sides of a chemical equation.
+Total mass of reactants = total mass of products.
+This law applies to all chemical reactions, including combustion, neutralisation, and decomposition.
+Why does it sometimes look like mass has changed?
+In some reactions, it may appear that mass has increased or decreased. This is usually because a gas has been released into the air or absorbed from the air. If the reaction is carried out in a closed system where no substances can enter or leave, the mass will remain the same.
+For example, when a piece of magnesium burns in air, it appears to gain mass. This is because the magnesium has combined with oxygen from the air to form magnesium oxide. The mass of oxygen absorbed equals the mass gained.
+Comprehension Questions
+1. What does the law of conservation of mass state?
+2. Who first formulated the law of conservation of mass and in what year?
+3. What happens to atoms during a chemical reaction?
+4. Why must the number of each type of atom be the same on both sides of a balanced chemical equation?
+5. Why might it appear that the mass of substances changes during a reaction carried out in an open container?
+6. Give an example of a reaction where the mass appears to increase, and explain why.
+Analysis Questions
+1. If you burn a piece of wood, it appears that the mass decreases. Explain how the law of conservation of mass still applies.
+2. Mr Cisneros says, "The products of a reaction always weigh more than the reactants." Is this correct? Explain your answer.
+3. Why is the law of conservation of mass important for chemists when balancing chemical equations?
+4. How does the law of conservation of mass support the idea that atoms are not created or destroyed during chemical reactions?
+Research Questions
+1. Research Antoine Lavoisier's experiments that led to the development of the law of conservation of mass.
+2. Investigate a chemical reaction where the law of conservation of mass was historically difficult to prove and explain why.
+
+
+6.1.2 Conduct a practical investigation to demonstrate the law of conservation of mass in a chemical reaction
+
+Demonstrating the law of conservation of mass
+To demonstrate the law of conservation of mass in a chemical reaction, scientists measure the mass of the reactants before a reaction and compare it with the mass of the products afterwards. If the reaction is carried out correctly, the total mass will remain the same.
+Suitable reactions for investigating conservation of mass
+Reactions that do not involve gases being released or absorbed are ideal for this type of investigation, or reactions that involve gases must be carried out in a sealed container.
+Example reactions
+Precipitation reactions (e.g., lead nitrate + potassium iodide → lead iodide + potassium nitrate)
+Neutralisation reactions (e.g., hydrochloric acid + sodium hydroxide → sodium chloride + water)
+Combustion reactions performed in a sealed vessel
+Reactions producing gases carried out in a sealed flask
+Why closed systems are important
+When a reaction produces a gas, the gas will escape into the atmosphere if the container is open, and the mass of the products will appear to be less than the mass of the reactants. By sealing the container, all substances remain in the system, and the total mass can be measured accurately.
+Expected outcome of the investigation
+If the law of conservation of mass is valid, the mass of the reactants before the reaction should equal the mass of the products after the reaction, within the limits of experimental error.
+
+
+Practical Investigation: Demonstrating the law of conservation of mass
+Aim
+To demonstrate the law of conservation of mass by measuring the mass of reactants and products in a chemical reaction.
+Materials
+Conical flask with stopper
+Small test tube
+Lead (II) nitrate solution
+Potassium iodide solution
+Electronic balance
+Safety goggles and gloves
+Procedure
+1. Put on safety goggles and gloves.
+2. Pour approximately 10 mL of lead (II) nitrate solution into the conical flask.
+3. Pour approximately 5 mL of potassium iodide solution into the small test tube.
+4. Carefully lower the test tube into the conical flask without allowing the two liquids to mix.
+5. Seal the flask with the stopper.
+6. Weigh the entire apparatus (flask + stopper + both solutions) and record the mass.
+7. Carefully tilt the flask so the two solutions mix. Observe the reaction (a yellow precipitate of lead iodide will form).
+8. Weigh the flask again after the reaction and record the mass.
+9. Compare the masses before and after the reaction.
+Results
+Mass before reaction: _____________ g
+Mass after reaction: _____________ g
+Difference in mass: _____________ g
+Questions
+1. What changes did you observe during the reaction?
+2. How does the mass before the reaction compare to the mass after the reaction?
+3. Does your result support the law of conservation of mass? Explain.
+4. Why was it important to seal the flask during the reaction?
+5. Suggest possible sources of error and how they could be minimised.
+
+
+6.1.3 Investigate and explain how mass is conserved in closed systems
+
+Closed systems and conservation of mass
+A closed system is an environment in which no matter (substance) can enter or leave. In a closed system, any chemical reaction that takes place must obey the law of conservation of mass because all reactants and products remain within the system.
+Open versus closed systems
+Feature
+Open system
+Closed system
+Can matter enter/leave?
+Yes
+No
+Can gases escape?
+Yes
+No
+Apparent mass change?
+May appear to change
+Remains the same
+Example
+Burning paper in air
+Reaction in a sealed flask
+
+Why mass is conserved in closed systems
+In a closed system, atoms cannot escape into the surroundings. Since the total number of atoms remains the same, and atoms have mass, the total mass before and after the reaction is the same. This applies even if the reaction produces gases, because the gases are trapped within the container.
+Examples of closed-system reactions
+Sodium bicarbonate and vinegar reacting inside a sealed bottle – the CO₂ gas produced stays inside, so the mass does not change.
+Iron rusting in a sealed bag of air – the mass of iron + oxygen = mass of rust formed.
+Combustion reactions in a bomb calorimeter – used by chemists to measure energy changes without mass loss.
+
+Why open systems appear to lose or gain mass
+In an open system, gases may enter or leave the reaction container. For example:
+When wood burns in the open, CO₂ and water vapour escape – the ash weighs less than the original wood.
+When magnesium burns in the open, it absorbs oxygen from the air – the magnesium oxide weighs more than the original magnesium.
+In both cases, mass is still conserved if we account for all substances involved, including those that entered or left the container.
+Comprehension Questions
+1. What is a closed system?
+2. Why is mass conserved in a closed system?
+3. What is the difference between an open system and a closed system?
+4. Give one example of a reaction in a closed system.
+5. Why might mass appear to decrease in an open system?
+6. Why might mass appear to increase in an open system?
+Analysis Questions
+1. Kim burns a candle in an open container and records a decrease in mass. Explain what happened to the missing mass.
+2. A sealed flask contains iron wool and oxygen. After several days, rust forms. Will the mass of the flask change? Explain.
+3. Why do chemists use closed systems when testing the law of conservation of mass?
+4. If a reaction produces a gas, why is it important to know whether the system is open or closed when measuring mass?
+Research Questions
+1. Research how closed systems are used in industrial chemistry to prevent mass loss and increase efficiency.
+2. Investigate how the law of conservation of mass applies to nuclear reactions. Does it still hold? Why or why not?
+
+
+
+Practical Activity: Open vs Closed System
+Aim
+To compare how mass changes in an open and closed system during the reaction between sodium bicarbonate (baking soda) and vinegar.
+Materials
+Two identical conical flasks or plastic bottles
+One balloon
+Sodium bicarbonate (baking soda)
+Vinegar (acetic acid)
+Electronic balance
+Procedure
+1. Place about 20 mL of vinegar in each flask.
+2. Add 1 teaspoon of sodium bicarbonate to a balloon, then fit the balloon over the mouth of one flask (without letting the powder fall in yet). This is the closed system.
+3. Leave the second flask uncovered. This is the open system.
+4. Weigh both flasks (with balloon attached for the closed one) and record.
+5. For the open system, add 1 teaspoon of sodium bicarbonate directly to the vinegar.
+6. For the closed system, lift the balloon so the powder falls into the vinegar.
+7. Once the reactions have finished, re-weigh each flask and record the mass.
+Questions
+1. What did you observe in each flask?
+2. How did the mass change in the open system? Why?
+3. How did the mass change in the closed system? Why?
+4. How do your results demonstrate the law of conservation of mass?
+
+6.2 Chemical reactions
+6.2.1 Use IUPAC naming conventions to construct the chemical formula for common ionic and covalent compounds
+
+What is IUPAC?
+IUPAC stands for the International Union of Pure and Applied Chemistry. IUPAC provides a set of standardised rules for naming chemical substances so that scientists around the world can clearly communicate about chemicals without confusion.
+Types of compounds
+There are two main types of compounds you need to name and write formulae for:
+Ionic compounds – formed between a metal and a non-metal; held together by electrostatic attraction between positive and negative ions.
+Covalent compounds – formed between two or more non-metals; held together by shared pairs of electrons.
+Naming ionic compounds
+Rules for naming ionic compounds:
+The name of the metal (cation) comes first.
+The name of the non-metal (anion) comes second, with its ending changed to ‘-ide’.
+For transition metals (e.g. iron, copper), use Roman numerals in brackets to show the charge (e.g., iron(II), iron(III)).
+Examples:
+NaCl → sodium chloride
+MgO → magnesium oxide
+CaCl₂ → calcium chloride
+FeCl₃ → iron(III) chloride
+Writing formulae for ionic compounds
+The total positive charge must equal the total negative charge. To balance charges, use the ‘swap and drop’ rule:
+Write the symbols for each ion with their charges.
+Swap the numerical value of the charges to become the subscripts.
+Simplify the ratio if possible.
+Example: Aluminium oxide → Al³⁺ and O²⁻ → Al₂O₃
+Common polyatomic ions
+Name
+Formula
+Charge
+Hydroxide
+OH
+1−
+Nitrate
+NO₃
+1−
+Carbonate
+CO₃
+2−
+Sulfate
+SO₄
+2−
+Phosphate
+PO₄
+3−
+Ammonium
+NH₄
+1+
+
+Naming covalent compounds
+Covalent compounds use Greek prefixes to indicate the number of each type of atom:
+Prefix
+Number of atoms
+mono-
+1
+di-
+2
+tri-
+3
+tetra-
+4
+penta-
+5
+hexa-
+6
+
+Rules for naming covalent compounds:
+The first element keeps its full name, with a prefix (except ‘mono-’ is usually left off the first element).
+The second element is given a prefix and has its ending changed to ‘-ide’.
+Examples:
+CO → carbon monoxide
+CO₂ → carbon dioxide
+N₂O₄ → dinitrogen tetroxide
+SF₆ → sulfur hexafluoride
+
+
+Comprehension Questions
+1. What does IUPAC stand for?
+2. Why do scientists use IUPAC naming conventions?
+3. What is the difference between an ionic compound and a covalent compound?
+4. What ending is used for the non-metal in an ionic compound name?
+5. Why are Roman numerals used when naming some transition metal compounds?
+6. What prefixes are used to indicate the numbers 1 through 6 in covalent compound names?
+Naming and Formula Exercises
+1. Write the chemical formula for sodium chloride.
+2. Write the chemical formula for magnesium oxide.
+3. Write the chemical formula for calcium carbonate.
+4. Write the chemical formula for aluminium oxide.
+5. Write the chemical formula for ammonium sulfate.
+6. Name the compound with the formula KBr.
+7. Name the compound with the formula Fe₂O₃.
+8. Name the compound with the formula N₂O.
+9. Name the compound with the formula PCl₅.
+10. Name the compound with the formula Cu(NO₃)₂.
+Analysis Questions
+1. Why does aluminium oxide have the formula Al₂O₃ and not AlO?
+2. Why don't we use Greek prefixes when naming ionic compounds?
+3. Explain why sodium chloride is written NaCl and not Na₂Cl₂.
+4. Predict the formula of the compound formed between magnesium and nitrogen, and explain your reasoning.
+Research Questions
+1. Research the history of IUPAC and how chemical nomenclature has changed over time.
+2. Investigate the names and formulae of common compounds used in medicine or industry and classify each as ionic or covalent.
+
+
+6.2.2 Represent chemical reactions, by predicting products and writing word and balanced chemical equations with states, as they are encountered
+
+Representing chemical reactions
+Chemical reactions can be represented using:
+Word equations – use the names of substances (e.g., hydrogen + oxygen → water)
+Chemical (symbol) equations – use chemical formulae (e.g., 2H₂ + O₂ → 2H₂O)
+Balanced chemical equations – show that the number of each atom is equal on both sides, obeying the law of conservation of mass.
+States of matter in equations
+State symbols are written in brackets after each chemical formula to show the physical state of each substance:
+Symbol
+State
+(s)
+solid
+(l)
+liquid
+(g)
+gas
+(aq)
+aqueous (dissolved in water)
+
+Balancing chemical equations
+An equation is balanced when the number of atoms of each element is the same on both sides. To balance an equation:
+Write the correct formulae for all reactants and products.
+Count the atoms of each element on both sides.
+Add coefficients (large numbers in front of formulae) so the atoms balance. Never change subscripts – that would change the substance.
+Check all elements are balanced.
+Example: H₂ + O₂ → H₂O
+Balanced: 2H₂ + O₂ → 2H₂O
+
+Predicting products
+You can predict products by recognising the type of reaction:
+Metal + oxygen → metal oxide
+Metal + acid → salt + hydrogen gas
+Acid + base → salt + water
+Acid + carbonate → salt + water + carbon dioxide
+Metal + water → metal hydroxide + hydrogen gas
+Comprehension Questions
+1. What is the difference between a word equation and a chemical equation?
+2. What are the four state symbols used in chemical equations?
+3. What does it mean for a chemical equation to be balanced?
+4. Why must subscripts never be changed when balancing an equation?
+5. What law must be obeyed when balancing chemical equations?
+6. What products would you expect from the reaction of a metal with an acid?
+Balancing Practice
+1. Balance: H₂ + O₂ → H₂O
+2. Balance: Na + Cl₂ → NaCl
+3. Balance: Mg + O₂ → MgO
+4. Balance: Fe + O₂ → Fe₂O₃
+5. Balance: C₃H₈ + O₂ → CO₂ + H₂O
+6. Balance: Al + HCl → AlCl₃ + H₂
+7. Balance: CaCO₃ → CaO + CO₂
+8. Balance: HCl + NaOH → NaCl + H₂O
+Word and Symbol Equations
+1. Write a word equation for the reaction between magnesium and hydrochloric acid.
+2. Write a balanced chemical equation with states for the reaction between sodium and water (produces sodium hydroxide and hydrogen gas).
+3. Write a word equation for the combustion of methane (CH₄).
+4. Write a balanced chemical equation with states for the neutralisation of sulfuric acid with sodium hydroxide.
+Analysis Questions
+1. Why is balancing a chemical equation important?
+2. Why can't you just add coefficients anywhere you want in an equation?
+3. A student writes ‘H₂ + O → H₂O’. What is wrong with this equation?
+4. How do state symbols help us understand a chemical reaction?
+Research Questions
+1. Research how chemists use balanced chemical equations to calculate the amount of reactants needed in industrial processes.
+2. Investigate an important chemical reaction in everyday life and write a balanced equation for it.
+
+
+6.2.3 Model simple chemical reactions to show that atoms are rearranged and mass is conserved during a reaction
+
+Modelling chemical reactions
+When a chemical reaction occurs, the bonds between atoms in the reactants are broken, and new bonds are formed to make the products. The atoms themselves are not destroyed – they are simply rearranged into new combinations.
+Why do we model chemical reactions?
+Models help us to:
+Visualise what happens at the atomic level during a reaction.
+Understand why mass is conserved – the same atoms are present before and after.
+Balance chemical equations by seeing each atom clearly.
+Predict products when similar reactants are combined.
+Ways to model reactions
+Molecular models using coloured balls and sticks.
+Drawings of atoms (e.g., circles labelled with element symbols).
+Lego bricks or building blocks, each representing a different element.
+Computer simulations (e.g., PhET simulations).
+Example: Modelling the formation of water
+Reactants: 2 hydrogen molecules (2 H₂) + 1 oxygen molecule (O₂)
+Before: 4 hydrogen atoms + 2 oxygen atoms
+After: 2 water molecules (2 H₂O) = 4 hydrogen atoms + 2 oxygen atoms
+The atoms are the same – only their arrangement has changed.
+Linking models to the law of conservation of mass
+Because every atom present at the start is also present at the end (just in different combinations), the total mass before and after the reaction is the same. This directly demonstrates the law of conservation of mass.
+
+
+Comprehension Questions
+1. What happens to atoms during a chemical reaction?
+2. Why is it useful to model chemical reactions?
+3. List three ways chemical reactions can be modelled.
+4. How does modelling a reaction help demonstrate the law of conservation of mass?
+5. In the reaction 2H₂ + O₂ → 2H₂O, how many atoms of each element are present on each side?
+Analysis Questions
+1. Why is mass always conserved during a chemical reaction when atoms are rearranged?
+2. A student models the reaction between hydrogen and oxygen but ends up with more atoms on one side. What has gone wrong?
+3. Explain why a chemical equation must be balanced by changing coefficients, not subscripts, using a model to support your answer.
+4. Why are models an essential tool for teaching and learning about chemical reactions?
+Research Questions
+1. Research how molecular modelling software is used by chemists to predict new drugs and materials.
+2. Investigate how John Dalton's atomic theory helped develop our modern understanding of chemical reactions.
+
+
+
+Practical Activity: Modelling Chemical Reactions with Lego or Counters
+Aim
+To model simple chemical reactions using physical objects to show that atoms are rearranged and mass is conserved.
+Materials
+Lego bricks of at least 3 different colours (or coloured counters)
+A mass balance (if using Lego or counters of equal mass per piece)
+Procedure
+1. Assign each colour to an element (e.g., red = hydrogen, blue = oxygen, green = carbon).
+2. Model the reactants of a given reaction (e.g., 2H₂ + O₂ → 2H₂O) by joining the bricks together.
+3. Weigh the reactants and record the mass.
+4. Rearrange the bricks to form the products, ensuring every brick used in reactants is present in products (no pieces added or removed).
+5. Weigh the products and record the mass.
+6. Repeat for: methane combustion (CH₄ + 2O₂ → CO₂ + 2H₂O).
+7. Compare the number of each colour (atoms) and the mass before and after.
+Questions
+1. Was the total mass of bricks the same before and after each reaction? Why?
+2. Was the number of each colour (atom) the same before and after? Why?
+3. How does this activity demonstrate the law of conservation of mass?
+4. What would happen to the equation if you removed a brick? What does that represent in real chemistry?
+
+
+6.2.4 Determine the features of reactions by conducting synthesis, decomposition, displacement and neutralisation reactions
+
+Types of chemical reactions
+There are many types of chemical reactions. Four of the most important types that you need to know are: synthesis, decomposition, displacement, and neutralisation.
+1. Synthesis reactions (combination reactions)
+Two or more reactants combine to form a single product.
+General form: A + B → AB
+Example: 2Mg(s) + O₂(g) → 2MgO(s)
+Features: often release energy (exothermic), form a single new compound.
+2. Decomposition reactions
+A single compound breaks down into two or more simpler substances. Usually requires energy input (heat, light or electricity).
+General form: AB → A + B
+Example: 2H₂O₂(aq) → 2H₂O(l) + O₂(g)
+Example: CaCO₃(s) → CaO(s) + CO₂(g)
+Features: absorb energy (endothermic), produce two or more substances from one.
+3. Displacement reactions
+A more reactive element displaces (takes the place of) a less reactive element in a compound.
+General form: A + BC → AC + B
+Example: Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)
+Features: colour changes are often observed; follow the reactivity series of metals.
+4. Neutralisation reactions
+An acid reacts with a base to form a salt and water.
+General form: acid + base → salt + water
+Example: HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)
+Features: pH changes to around 7, may release heat (exothermic).
+Summary table
+Reaction type
+General form
+Example
+Synthesis
+A + B → AB
+2Mg + O₂ → 2MgO
+Decomposition
+AB → A + B
+CaCO₃ → CaO + CO₂
+Displacement
+A + BC → AC + B
+Zn + CuSO₄ → ZnSO₄ + Cu
+Neutralisation
+acid + base → salt + water
+HCl + NaOH → NaCl + H₂O
+
+Comprehension Questions
+1. What is a synthesis reaction? Give an example.
+2. What is a decomposition reaction? Give an example.
+3. What is a displacement reaction? Give an example.
+4. What is a neutralisation reaction? Give an example.
+5. In a displacement reaction, which element replaces the other in the compound?
+6. What are the two products of every neutralisation reaction?
+Identifying Reaction Types
+Classify each reaction below as synthesis, decomposition, displacement, or neutralisation:
+1. 2KClO₃ → 2KCl + 3O₂
+2. Fe + CuSO₄ → FeSO₄ + Cu
+3. H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O
+4. N₂ + 3H₂ → 2NH₃
+5. 2H₂O → 2H₂ + O₂
+6. Mg + 2HCl → MgCl₂ + H₂
+Analysis Questions
+1. Why must you know the reactivity series of metals to predict a displacement reaction?
+2. Why is most decomposition endothermic while most synthesis is exothermic?
+3. How can you tell a neutralisation reaction has occurred?
+4. Compare synthesis and decomposition reactions.
+Research Questions
+1. Research one industrial application of a synthesis reaction (e.g., the Haber process for making ammonia).
+2. Investigate how neutralisation reactions are used in everyday life (e.g., antacids, bee stings).
+
+
+
+Practical Activity: Investigating the Four Reaction Types
+Aim
+To conduct simple examples of synthesis, decomposition, displacement, and neutralisation reactions and identify their features.
+Materials
+Magnesium ribbon, bunsen burner, tongs, heatproof mat (synthesis)
+Copper(II) carbonate, test tube, bunsen burner, delivery tube, limewater (decomposition)
+Copper sulfate solution, iron nails (displacement)
+Dilute hydrochloric acid, sodium hydroxide solution, universal indicator (neutralisation)
+Safety goggles, gloves, lab coat
+Procedure
+Synthesis:
+1. Hold a piece of magnesium ribbon with tongs and ignite in the bunsen flame. Record observations (never look directly at the flame).
+2. Examine the product and write a word and balanced equation.
+Decomposition:
+1. Place a small amount of copper(II) carbonate in a test tube and heat. Bubble any gas through limewater.
+2. Record colour changes and the effect on limewater. Write the equation.
+Displacement:
+1. Place an iron nail in a test tube of copper sulfate solution and observe for 5–10 minutes.
+2. Record colour changes on the nail and in the solution. Write the equation.
+Neutralisation:
+1. Add 5 drops of universal indicator to 10 mL of HCl in a conical flask.
+2. Slowly add NaOH solution drop by drop, swirling until the indicator turns green.
+3. Record colour changes. Write the equation.
+Questions
+1. What were the key observations in each reaction?
+2. How did each reaction show that a chemical change had occurred?
+3. Which reaction(s) were exothermic? How could you tell?
+4. How does each reaction illustrate the features of its reaction type?
+
+
+6.2.5 Identify pH as the measure of acidity and compare the pH of a range of common substances to the pH of pure water
+
+What is pH?
+pH is a scale used to measure the acidity or alkalinity (basicity) of a solution. It is based on the concentration of hydrogen ions (H⁺) in the solution. The pH scale runs from 0 to 14.
+The pH scale
+pH less than 7 → acidic
+pH equal to 7 → neutral (like pure water)
+pH greater than 7 → alkaline (basic)
+The scale is logarithmic: each whole number change represents a tenfold change in acidity. For example, a solution of pH 3 is ten times more acidic than a solution of pH 4.
+pH of pure water
+Pure water has a pH of 7, meaning it is neutral. At this pH, the concentration of H⁺ ions equal the concentration of OH⁻ ions.
+pH of common substances
+Substance
+Approximate pH
+Acidic / Neutral / Basic
+Battery acid
+0–1
+Strongly acidic
+Lemon juice
+2
+Acidic
+Vinegar
+3
+Acidic
+Coffee
+5
+Weakly acidic
+Rainwater
+5–6
+Weakly acidic
+Pure water
+7
+Neutral
+Blood
+7.4
+Weakly basic
+Baking soda solution
+9
+Weakly basic
+Soap
+10
+Basic
+Bleach
+13
+Strongly basic
+
+Measuring pH
+Universal indicator – changes colour across the pH range, giving an approximate pH value.
+pH paper – quick, approximate measurement by colour.
+pH meter – electronic device giving a precise numerical reading.
+Why pH matters
+Human body: blood pH must stay between 7.35 and 7.45 for health.
+Farming: soil pH affects plant growth.
+Swimming pools: pH must be controlled to prevent skin and eye irritation.
+Food industry: pH affects food preservation, taste, and safety.
+Comprehension Questions
+1. What does pH measure?
+2. What is the range of the pH scale?
+3. What pH value is considered neutral?
+4. What is the pH of pure water?
+5. What does a pH of 2 tell you about a substance compared to a pH of 5?
+6. Name three methods used to measure the pH of a solution.
+Comparing pH
+1. Is lemon juice more acidic or more basic than pure water?
+2. Is bleach more acidic or more basic than pure water?
+3. Why is blood described as being slightly basic?
+4. If a substance has a pH of 4, and another has a pH of 6, which is more acidic, and by how much?
+5. Rainwater often has a pH of 5–6. Why might this be?
+Analysis Questions
+1. Explain why the pH scale is described as logarithmic.
+2. Why is pH an important factor in biological systems such as the human body?
+3. How might farmers adjust soil pH to grow certain crops?
+4. Compare the usefulness of universal indicator, pH paper, and pH meters for measuring pH.
+Research Questions
+1. Research the causes and effects of acid rain on the environment.
+2. Investigate the pH of your local tap water and explain why it may not be exactly 7.
+
+
+
+Practical Activity: Testing the pH of Common Substances
+Aim
+To measure and compare the pH of a range of common household substances to the pH of pure water.
+Materials
+Universal indicator solution or pH paper
+Small samples of: distilled water, lemon juice, vinegar, milk, soft drink, soap solution, baking soda solution, bleach (diluted)
+Test tubes or small plastic cups, pipettes, safety goggles, gloves
+Procedure
+1. Set up a row of test tubes and label each with the substance to be tested.
+2. Place about 5 mL of each substance into its labelled test tube.
+3. Add 2–3 drops of universal indicator to each tube (or dip pH paper).
+4. Compare the colour to the pH chart and record the pH of each.
+5. Place your results in a table and rank from most acidic to most basic.
+Questions
+1. Which substance had the lowest pH?
+2. Which substance had the highest pH?
+3. How did the pH of each substance compare to the pH of pure water?
+4. Were any of your results surprising? Explain.
+5. Suggest reasons why some of the substances are acidic or basic.
+
+
+6.2.6 Use pH indicators or meters to measure the pH change of neutralisation reactions
+
+Neutralisation and pH
+A neutralisation reaction occurs when an acid reacts with a base to produce a salt and water. During this reaction, the pH changes as the acid and base combine to form a neutral (pH 7) solution.
+How pH changes during neutralisation
+If you start with a strongly acidic solution (e.g. pH 1–2) and slowly add a base, the pH will gradually increase. Once all the acid has reacted with the base, the solution will be neutral (pH 7). If more base is added, the solution becomes basic (pH greater than 7).
+Methods to track pH change
+Universal indicator – shows pH change as a colour change through the rainbow.
+pH meter – gives a continuous, accurate pH reading.
+Other indicators – phenolphthalein (colourless in acid, pink in base), litmus (red in acid, blue in base), bromothymol blue (yellow in acid, blue in base).
+Plotting a titration curve
+If you record pH as base is added to an acid, you can plot a titration curve:
+The curve starts at a low pH.
+The pH increases gradually as base is added.
+At the ‘equivalence point’, the pH changes rapidly, passing through 7.
+After the equivalence point, the pH levels off at a high value.
+Applications of pH monitoring
+Antacids neutralising stomach acid.
+Treating acidic soils with lime (calcium hydroxide).
+Treating acidic industrial waste water before release.
+Laboratory titrations to measure unknown acid or base concentrations.
+Comprehension Questions
+1. What is a neutralisation reaction?
+2. What happens to the pH during a neutralisation reaction?
+3. What pH is expected at the exact point of neutralisation?
+4. Name three ways to measure pH change during a reaction.
+5. What colour is universal indicator at pH 7?
+6. What is a titration curve?
+Analysis Questions
+1. Why does the pH rise quickly near the equivalence point?
+2. Why might a pH meter give a more accurate result than universal indicator?
+3. Describe what a titration curve would look like if a base is added to an acid.
+4. Why is it important to measure pH accurately in industrial processes?
+Research Questions
+1. Research how antacid tablets work to neutralise excess stomach acid.
+2. Investigate one industrial process that relies on careful monitoring of pH during neutralisation.
+
+
+
+Practical Activity: Tracking pH in a Neutralisation Reaction
+Aim
+To measure and record how pH changes when a base is added to an acid during a neutralisation reaction.
+Materials
+0.1 mol/L hydrochloric acid (HCl)
+0.1 mol/L sodium hydroxide (NaOH)
+pH meter or universal indicator
+Burette or graduated pipette, conical flask, stand
+Safety goggles, gloves, lab coat
+Procedure
+1. Measure 25 mL of HCl into a conical flask.
+2. Add universal indicator, or place a calibrated pH meter into the flask. Record the starting pH.
+3. Add NaOH 1 mL at a time from a burette, swirling after each addition.
+4. Record the pH after each addition until a total of 30 mL of NaOH has been added.
+5. Plot a graph of pH (y-axis) versus volume of NaOH added (x-axis).
+Results
+Create a table with columns: Volume of NaOH added (mL) | pH
+Plot a titration curve using your data.
+Questions
+1. At what volume of NaOH did the pH reach 7?
+2. What colour changes did you observe (if using universal indicator)?
+3. Describe the shape of your titration curve.
+4. Why does the pH change so rapidly around the equivalence point?
+5. How does this experiment demonstrate a neutralisation reaction?
+
+6.3 Rate of chemical reactions
+6.3.1 Investigate and explain how concentration, surface area, temperature and catalysts affect the rate of reactions
+
+What is the rate of a chemical reaction?
+The rate of a chemical reaction is a measure of how quickly reactants are turned into products. Some reactions happen very quickly (such as explosions), while others happen very slowly (such as rusting).
+Collision theory
+For a reaction to occur, particles of the reactants must:
+Collide with one another.
+Collide with enough energy (called the activation energy).
+Collide with the correct orientation.
+Anything that increases the frequency or energy of these collisions will increase the rate of reaction.
+Factors that affect the rate of reaction
+1. Concentration
+Higher concentration = more reactant particles in a given volume = more collisions per second = faster reaction.
+Example: Magnesium reacts faster with concentrated hydrochloric acid than with dilute acid.
+2. Surface area
+Larger surface area = more particles exposed to collisions = faster reaction. Powders react faster than large lumps.
+Example: Powdered calcium carbonate reacts much faster with acid than a single large chunk of marble.
+3. Temperature
+Higher temperature = particles move faster = more frequent collisions, and collisions have more energy = more are successful = faster reaction.
+A rule of thumb: a 10°C rise in temperature often approximately doubles the rate of reaction.
+4. Catalysts
+A catalyst is a substance that speeds up a reaction without being used up. Catalysts lower the activation energy required, so a higher proportion of collisions are successful.
+Example: Hydrogen peroxide decomposes slowly on its own, but very quickly in the presence of manganese dioxide.
+Measuring the rate of reaction
+Measuring the volume of gas produced over time.
+Measuring the mass lost over time (if a gas escapes).
+Measuring the time taken for a precipitate to obscure a mark.
+Measuring colour change using a colorimeter.
+Comprehension Questions
+1. What is meant by the rate of a chemical reaction?
+2. What are the three requirements of collision theory for a successful reaction?
+3. How does increasing concentration affect the rate of reaction?
+4. How does increasing surface area affect the rate of reaction?
+5. How does increasing temperature affect the rate of reaction?
+6. What is a catalyst, and how does it affect a reaction?
+7. List three methods used to measure the rate of reaction.
+Analysis Questions
+1. Explain using collision theory why a powder reacts faster than a lump of the same substance.
+2. Ashton doubles the concentration of acid and observes the reaction goes faster. Why?
+3. Why does food spoil faster in warm weather than in cold weather?
+4. Why are catalysts useful in industry, even though they are not consumed in the reaction?
+5. Predict how the rate of reaction between magnesium and HCl would change if both temperature and concentration were increased.
+Research Questions
+1. Research an industrial process that relies on a catalyst (e.g., the Haber process, catalytic converters).
+2. Investigate how enzymes act as biological catalysts in the human body.
+
+
+
+Practical Activity: Investigating Factors Affecting Rate of Reaction
+Aim
+To investigate how concentration, surface area, temperature and catalysts affect the rate of reaction between marble chips (or another suitable reactant) and hydrochloric acid.
+Materials
+Marble chips (small and powdered), hydrochloric acid (dilute and concentrated)
+Conical flask, stopwatch, electronic balance, cotton wool
+Hot water bath and ice bath
+Manganese dioxide (as catalyst for H₂O₂)
+Safety goggles and gloves
+Procedure (for concentration)
+1. Add 2 g of marble chips to a conical flask.
+2. Add 20 mL of dilute HCl and immediately plug the flask with cotton wool and place on a balance.
+3. Record the mass every 30 seconds for 5 minutes.
+4. Repeat with 20 mL of concentrated HCl, keeping all other variables constant.
+5. Plot mass loss against time for both trials on the same graph.
+Repeat for other variables
+Surface area: compare marble chips with powdered calcium carbonate.
+Temperature: repeat with acid at 20°C, 40°C, and 60°C.
+Catalyst: decompose hydrogen peroxide with and without manganese dioxide; measure gas volume over time.
+Questions
+1. Which factor had the greatest effect on reaction rate in your experiment?
+2. Explain your results using collision theory.
+3. Describe the shape of your graphs. What does the gradient tell you?
+4. Identify two sources of error in your investigation and suggest improvements.
+
+
+6.3.2 Conduct a practical investigation to test a measurable hypothesis, with a cause-and-effect relationship, that predicts changes to the rate of a chemical reaction, and graph data that communicates the investigation findings in a scientific report
+
+Designing a scientific investigation
+A good scientific investigation is based on a testable, measurable hypothesis that predicts a cause-and-effect relationship. The investigation should control all variables except the one being tested (the independent variable) to ensure that any change in the dependent variable is caused only by that factor.
+Key elements of a scientific investigation
+Aim – a clear statement of what you are testing.
+Hypothesis – a testable prediction written in an ‘if…then…’ format.
+Independent variable – the factor you change.
+Dependent variable – what you measure.
+Controlled variables – all other factors that must stay the same.
+Method – a clear, repeatable set of instructions.
+Results – recorded data, usually presented in a table and a graph.
+Discussion – an explanation of the results using scientific ideas.
+Conclusion – a clear statement that either supports or rejects the hypothesis.
+Examples of measurable hypotheses
+“If the temperature of the acid is increased, then the rate of reaction between magnesium and acid will increase.”
+“If the concentration of the acid is doubled, then the time taken for the reaction to finish will be halved.”
+“If the surface area of the marble chips is increased, then the rate of CO₂ production will increase.”
+Graphing data
+Graphs help to communicate the findings of an investigation. A well-drawn graph should:
+Have a clear title.
+Have labelled axes with units (independent on x-axis, dependent on y-axis).
+Include appropriate scales.
+Have accurately plotted points with a line of best fit or trend line.
+Writing a scientific report
+A scientific report should use the following structure:
+Title
+Aim
+Hypothesis
+Variables (independent, dependent, controlled)
+Materials
+Method
+Results (including table and graph)
+Discussion
+Conclusion
+Comprehension Questions
+1. What is a hypothesis?
+2. What is the independent variable in an investigation?
+3. What is the dependent variable in an investigation?
+4. Why must controlled variables be kept the same?
+5. Why should a graph always have labelled axes with units?
+6. List the sections of a scientific report in order.
+Application Questions
+1. Write a measurable hypothesis for an investigation into how temperature affects the rate of reaction between zinc and hydrochloric acid.
+2. Identify the independent, dependent and controlled variables for the hypothesis you wrote above.
+3. Describe how you would present the data from the above investigation in a graph.
+4. Olivia’s data shows that as concentration increases, the time taken decreases. Sketch what a graph of this data would look like.
+5. Suggest one source of error in an experiment measuring reaction rate and how you would minimise it.
+Analysis Questions
+1. Why is it important to repeat an experiment several times?
+2. Explain the difference between a line of best fit and joining points dot-to-dot.
+3. Why should a conclusion either support or reject the hypothesis, rather than prove it?
+4. How does using a graph make it easier to see trends compared with raw data in a table?
+Research Questions
+1. Research the scientific method and explain how it has been applied in a modern scientific discovery.
+2. Investigate how scientists use statistics to decide whether their results are reliable.
+
+Practical Investigation: Write your own report
+Task
+Design and conduct your own investigation into one factor that affects the rate of a chemical reaction. Choose one of the following:
+Effect of temperature on the reaction between sodium thiosulfate and hydrochloric acid.
+Effect of concentration on the reaction between magnesium and hydrochloric acid.
+Effect of surface area on the reaction between calcium carbonate and hydrochloric acid.
+Effect of catalyst on the decomposition of hydrogen peroxide.
+Report requirements
+Your report must include:
+1. Title
+2. Aim
+3. Hypothesis (in if…then… format)
+4. Variables (independent, dependent, and at least three controlled)
+5. Materials list
+6. Step-by-step method (that another student could follow)
+7. Results table
+8. Graph (with title, labelled axes, units, correct scale, and line of best fit)
+9. Discussion (explain your results using collision theory)
+10. Conclusion (state whether the hypothesis was supported or rejected and why)
+
+6.4 Nuclear reactions
+6.4.1 Outline how the first elements were formed after the Big Bang
+
+The Big Bang theory
+The Big Bang theory is the leading scientific explanation for how our universe began. It proposes that around 13.8 billion years ago, all matter and energy in the universe was concentrated in an extremely hot, dense point. This point then rapidly expanded (the ‘Big Bang’), and has been expanding ever since.
+Formation of the first subatomic particles
+Within the first fraction of a second after the Big Bang, the universe was so hot that ordinary matter could not exist. As the universe cooled:
+Quarks combined to form protons and neutrons (within the first second).
+Protons and neutrons began to combine to form the nuclei of the lightest elements.
+Big Bang nucleosynthesis
+About 3 to 20 minutes after the Big Bang, nuclear fusion reactions formed the nuclei of the first elements. This process is called Big Bang nucleosynthesis and produced:
+Hydrogen (about 75%)
+Helium (about 25%)
+Tiny traces of lithium and beryllium
+Formation of atoms
+After about 380,000 years, the universe had cooled enough for electrons to be captured by nuclei, forming neutral atoms – mostly hydrogen and helium.
+Formation of heavier elements
+Elements heavier than lithium were not formed in the Big Bang. They were formed later, inside stars, through a process called stellar nucleosynthesis:
+Stars fuse hydrogen into helium, and then helium into carbon, oxygen, and other elements up to iron.
+Elements heavier than iron are produced when very large stars explode as supernovae.
+The atoms in your body (including carbon, oxygen, and iron) were formed in stars that died long before our solar system was born – ‘we are made of stardust’.
+Comprehension Questions
+1. Approximately how long ago did the Big Bang occur?
+2. What were the first subatomic particles to form after the Big Bang?
+3. What is Big Bang nucleosynthesis?
+4. Which two elements were produced in the largest amounts during Big Bang nucleosynthesis?
+5. When did neutral atoms first form in the universe?
+6. Where are elements heavier than lithium formed?
+Analysis Questions
+1. Why could atoms not form immediately after the Big Bang?
+2. Why are hydrogen and helium still the most common elements in the universe today?
+3. Explain what is meant by the statement ‘we are made of stardust’.
+4. Why are supernova explosions important in the formation of heavy elements?
+Research Questions
+1. Research evidence that supports the Big Bang theory (e.g., cosmic microwave background, redshift of galaxies).
+2. Investigate how scientists have used spectroscopy to determine the composition of distant stars and galaxies.
+
+
+6.4.2 Describe the conditions that cause a nucleus to be unstable
+
+Atomic structure
+An atom is made up of a nucleus (containing protons and neutrons) surrounded by electrons. The number of protons determines the element. Atoms of the same element that have different numbers of neutrons are called isotopes.
+Nuclear stability
+The nucleus is held together by the strong nuclear force, which acts between protons and neutrons. At the same time, protons repel each other electrically because they all have a positive charge. A nucleus is stable when these forces are balanced.
+Conditions that cause instability
+A nucleus may be unstable if:
+It has too many neutrons compared with protons.
+It has too few neutrons compared with protons.
+It has too many total nucleons (protons + neutrons). Every element with more than 83 protons has at least some unstable isotopes.
+The proton-to-neutron ratio falls outside the ‘band of stability’ on a nuclear chart.
+What happens to unstable nuclei?
+Unstable nuclei undergo radioactive decay to become more stable. During decay, the nucleus emits radiation in the form of:
+Alpha particles (α) – a helium nucleus (2 protons + 2 neutrons).
+Beta particles (β) – a high-energy electron ejected from the nucleus.
+Gamma rays (γ) – high-energy electromagnetic radiation.
+Radioactive isotopes
+Isotopes with unstable nuclei are called radioactive isotopes or radioisotopes. Examples include:
+Carbon-14 (used in dating ancient artefacts)
+Uranium-235 (used in nuclear power)
+Iodine-131 (used in medical treatments)
+Cobalt-60 (used in radiotherapy)
+Comprehension Questions
+1. What particles are found inside the nucleus of an atom?
+2. What force holds the nucleus together?
+3. What force pushes protons in the nucleus apart?
+4. List three conditions that cause a nucleus to be unstable.
+5. What happens to an unstable nucleus?
+6. What are the three main types of radiation emitted by unstable nuclei?
+Analysis Questions
+1. Why are elements with more than 83 protons all radioactive?
+2. Explain why some isotopes of carbon are stable but carbon-14 is not.
+3. Why does a nucleus with too many neutrons become unstable?
+4. Compare and contrast alpha, beta and gamma radiation.
+Research Questions
+1. Research the ‘band of stability’ used to predict whether an isotope is radioactive.
+2. Investigate one radioisotope and explain why its nucleus is unstable.
+
+
+6.4.3 Represent alpha and beta reactions as nuclear reactions
+
+Nuclear equations
+Nuclear reactions are represented by nuclear equations, which are similar to chemical equations but show how atomic nuclei change. In these equations:
+The mass number (top number) is the total number of protons and neutrons in the nucleus.
+The atomic number (bottom number) is the number of protons.
+Mass numbers and atomic numbers must balance on both sides of the equation.
+Alpha decay
+An alpha particle is a helium nucleus, represented as ⁴₂He or α. When a nucleus undergoes alpha decay:
+The mass number decreases by 4.
+The atomic number decreases by 2.
+The element changes into a different element.
+Example: uranium-238 undergoes alpha decay to produce thorium-234:
+    ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He
+Beta decay
+A beta particle is a high-energy electron, represented as ⁻¹₀e or β. Beta decay happens when a neutron in the nucleus converts into a proton and an electron. The electron is ejected from the nucleus:
+The mass number stays the same.
+The atomic number increases by 1.
+The element changes into a different element.
+Example: carbon-14 undergoes beta decay to form nitrogen-14:
+    ¹⁴₆C → ¹⁴₇N + ⁻¹₀e
+
+
+
+Gamma emission
+Gamma rays are high-energy electromagnetic radiation. Gamma emission often accompanies alpha or beta decay and does not, by itself, change the atomic number or mass number of the nucleus.
+Balancing nuclear equations
+Remember: the mass numbers and atomic numbers must balance. Check both the top and bottom numbers add up correctly on both sides of the arrow.
+Comprehension Questions
+1. What is an alpha particle?
+2. What is a beta particle?
+3. By how much does the mass number change during alpha decay?
+4. By how much does the atomic number change during alpha decay?
+5. Why does the atomic number increase by 1 during beta decay?
+6. Does gamma emission change the atomic number of the nucleus?
+Nuclear Equation Exercises
+Complete the following nuclear equations:
+1. ²²⁶₈₈Ra → ? + ⁴₂He   (alpha decay)
+2. ²³⁸₉₂U → ? + ⁴₂He   (alpha decay)
+3. ⁹⁰₃₈Sr → ? + ⁻¹₀e   (beta decay)
+4. ¹³¹₅₃I → ? + ⁻¹₀e   (beta decay)
+5. Write the nuclear equation for the alpha decay of polonium-210 (²¹⁰₈₄Po).
+6. Write the nuclear equation for the beta decay of potassium-40 (⁴⁰₁₉K).
+Analysis Questions
+1. Why does alpha decay produce an entirely different element?
+2. Why does beta decay increase the atomic number by one?
+3. Compare alpha and beta particles in terms of charge, mass and penetrating power.
+4. Why must the mass numbers and atomic numbers balance in a nuclear equation?
+Research Questions
+1. Research the decay chain of uranium-238 all the way down to lead-206.
+2. Investigate why some radioisotopes decay by alpha emission while others decay by beta emission.
+
+
+6.4.4 Identify that the half-life of a radioactive isotope is the time taken for half of the atoms in a sample to undergo radioactive decay
+
+What is half-life?
+The half-life of a radioactive isotope is the time taken for half of the radioactive atoms in a sample to undergo radioactive decay. Each radioactive isotope has its own characteristic half-life, ranging from fractions of a second to billions of years.
+Examples of half-lives
+Isotope
+Half-life
+Use
+Polonium-214
+0.000164 s
+Research
+Iodine-131
+8 days
+Medical treatments
+Cobalt-60
+5.27 years
+Radiotherapy
+Carbon-14
+5,730 years
+Dating artefacts
+Uranium-235
+704 million years
+Nuclear power
+Uranium-238
+4.5 billion years
+Dating rocks
+
+How half-life works
+If you start with a sample of 1000 radioactive atoms and the half-life is 10 years:
+After 10 years (1 half-life): 500 atoms remain.
+After 20 years (2 half-lives): 250 atoms remain.
+After 30 years (3 half-lives): 125 atoms remain.
+After 40 years (4 half-lives): ~63 atoms remain.
+The decay follows an exponential pattern – the radioactive atoms are never all gone, but the amount becomes very small.
+Decay graph
+A graph of the number of radioactive atoms remaining versus time gives a smooth curve that decreases rapidly at first, then slows down. The curve approaches, but never reaches, zero.
+Uses of half-life
+Radiocarbon dating: using the half-life of carbon-14 to estimate the age of biological materials up to about 50,000 years old.
+Radioactive dating of rocks: using uranium-235 or uranium-238 to estimate the age of the Earth.
+Medical treatments: choosing isotopes with short half-lives so the radiation does not persist in the body.
+Predicting how long radioactive waste remains dangerous.
+Comprehension Questions
+1. What is meant by the half-life of a radioactive isotope?
+2. What is the half-life of carbon-14?
+3. What is the half-life of uranium-238?
+4. Why do different isotopes have different half-lives?
+5. Sketch the shape of a radioactive decay curve.
+6. List three uses of half-life measurements.
+Calculations
+1. A sample contains 800 radioactive atoms with a half-life of 5 years. How many remain after 5 years?
+2. How many atoms (from Q1) remain after 10 years?
+3. How many atoms (from Q1) remain after 20 years?
+4. A sample of iodine-131 has a mass of 16 g. How much remains after 3 half-lives?
+5. A sample of cobalt-60 contains 80 g. Its half-life is 5.27 years. How much remains after approximately 15.81 years?
+6. A 200 g sample of a radioactive isotope has a half-life of 4 days. What mass remains after 12 days?
+7. A rock contains 1/8 of its original uranium-235. How many half-lives have passed?
+8. A 1000-atom sample decays to 125 atoms. How many half-lives have passed?
+Analysis Questions
+1. Why does the number of radioactive atoms never reach zero?
+2. Why is carbon-14 useful for dating things that were once alive but not for dating rocks?
+3. Why is uranium used for dating rocks rather than carbon-14?
+4. Why are isotopes with very short half-lives preferred for some medical uses?
+Research Questions
+1. Research how radiocarbon dating was used to determine the age of the Dead Sea Scrolls or the Shroud of Turin.
+2. Investigate how isotopes with long half-lives are used to date the age of the Earth.
+
+
+6.4.5 Evaluate the societal benefits and considerations of using radioisotopes in medicine, industry and environmental monitoring
+
+Uses of radioisotopes
+Radioisotopes have many important uses in medicine, industry, and environmental monitoring. However, they also present risks that must be carefully managed.
+Medicine
+Benefits:
+Diagnosis: Technetium-99m is used in medical imaging to detect cancers, heart disease, and bone disorders.
+Treatment: Cobalt-60 and iodine-131 are used in radiotherapy to kill cancer cells.
+Sterilisation: Gamma radiation is used to sterilise medical equipment without high temperatures.
+Considerations:
+Radiation can damage healthy cells, so doses must be carefully calculated.
+Safe disposal of medical waste is required.
+Patients may need to limit contact with others for a short time after treatment.
+Industry
+Benefits:
+Thickness gauges: beta or gamma sources are used to measure the thickness of paper, plastic, or metal sheets.
+Quality control: radiation is used to inspect welds, pipes, and castings for internal defects.
+Food preservation: irradiation kills bacteria, insects and parasites.
+Smoke detectors use americium-241 to detect smoke particles.
+Considerations:
+Strict regulations are needed to protect workers from radiation exposure.
+Specialised training is required.
+Proper disposal of radioactive materials must be arranged.
+Environmental monitoring
+Benefits:
+Tracers can follow water flow, pollution, or leaks in underground pipes.
+Radioisotopes can be used to measure erosion rates or sediment movement.
+Monitoring of atmospheric gases and greenhouse gas sources.
+Considerations:
+Even small amounts of radioactive material must be handled carefully to avoid environmental contamination.
+Long-term monitoring programs require careful record-keeping.
+Balancing benefits and risks
+The use of radioisotopes brings significant benefits to society but must be balanced against risks to human health and the environment. Strict regulations, training, monitoring, and safe disposal practices are needed to ensure they are used responsibly.
+Comprehension Questions
+1. Name two medical uses of radioisotopes.
+2. Name two industrial uses of radioisotopes.
+3. Name one environmental monitoring use of radioisotopes.
+4. Which radioisotope is most commonly used in medical imaging?
+5. How are radioisotopes used to preserve food?
+6. Why is americium-241 used in smoke detectors?
+Analysis Questions
+1. Evaluate the benefits of using radioisotopes in medicine versus the risks to patients.
+2. Why are isotopes with short half-lives often preferred for medical diagnosis?
+3. Compare how radioisotopes are used in industry and in environmental monitoring.
+4. Discuss one ethical issue surrounding the use of radiation in food preservation.
+5. Why is it important to have strict regulations around the use of radioisotopes?
+Research Questions
+1. Research a medical technology that relies on radioisotopes (e.g., PET scans, radiotherapy) and evaluate its impact on patient care.
+2. Investigate how radioisotope tracers are being used to monitor climate change or environmental pollution.
+
+
+6.4.6 Describe nuclear fission and nuclear fusion
+
+Nuclear fission
+Nuclear fission is the splitting of a large, unstable nucleus into two smaller nuclei, releasing a large amount of energy, several neutrons, and gamma radiation.
+Example: when uranium-235 absorbs a neutron, it splits into two smaller nuclei (such as barium-141 and krypton-92), releasing three neutrons and a large amount of energy.
+    ¹n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²³₆Kr + 3¹n + energy
+Features of fission:
+Requires a neutron to start the reaction.
+Produces extra neutrons that can cause a chain reaction.
+Releases huge amounts of energy – about a million times more than chemical reactions per unit mass.
+Used in nuclear power stations and atomic weapons.
+Nuclear fusion
+Nuclear fusion is the joining of two small nuclei to form a larger nucleus, also releasing a very large amount of energy.
+Example: in the Sun, hydrogen nuclei fuse to form helium:
+    ²₁H + ³₁H → ⁴₂He + ¹n + energy
+Features of fusion:
+Requires extremely high temperatures (millions of degrees) and pressures.
+Occurs naturally in stars, including our Sun.
+Releases even more energy per unit mass than fission.
+Produces far less long-lived radioactive waste than fission.
+Not yet used for commercial electricity production – research is ongoing.
+
+Comparison of fission and fusion
+Feature
+Fission
+Fusion
+Process
+Splitting of a large nucleus
+Joining of two small nuclei
+Fuel
+Uranium-235, plutonium-239
+Hydrogen isotopes (deuterium, tritium)
+Conditions
+Can occur at room temperature with a neutron trigger
+Requires extremely high temperature and pressure
+Energy released
+Large
+Very large (per unit mass)
+Waste
+Radioactive waste produced
+Very little long-lived waste
+Currently used
+Yes – in nuclear power stations
+Only in research and weapons
+
+Comprehension Questions
+1. What is nuclear fission?
+2. What is nuclear fusion?
+3. Which isotope is most commonly used as fuel in nuclear fission?
+4. What conditions are required for nuclear fusion to occur?
+5. Where does nuclear fusion occur naturally?
+6. Why is fusion not yet used in commercial power stations?
+Analysis Questions
+1. Compare the amount of energy released by fission and fusion per unit mass of fuel.
+2. Why is a chain reaction possible in nuclear fission but not in fusion?
+3. Explain why fusion produces less radioactive waste than fission.
+4. Evaluate whether fusion or fission is more suitable for long-term human energy needs.
+Research Questions
+1. Research the ITER project, an international effort to build a working fusion reactor.
+2. Investigate how nuclear power stations control the chain reaction to prevent meltdowns.
+
+
+6.4.7 Outline the impacts on the environment of nuclear reactions, including the raw materials used, the various stages of production and nuclear waste
+
+Environmental impacts of nuclear reactions
+Nuclear reactions, especially in power generation, have a range of positive and negative environmental impacts. It is important to consider the whole process, from mining to waste disposal.
+1. Raw materials: mining and processing uranium
+Uranium is mined from the Earth, often using open-pit or underground mining.
+Mining causes habitat destruction, dust, and can contaminate surrounding water supplies with radioactive material.
+Uranium must be processed (milled) and enriched, which uses energy and produces chemical waste.
+2. Construction of power stations
+Building a nuclear power station uses large amounts of concrete, steel and other materials.
+Construction produces CO₂ emissions, but once operating, nuclear power stations release almost no greenhouse gases.
+3. Operation of nuclear power stations
+Very low greenhouse gas emissions during electricity generation.
+Uses large volumes of water for cooling, which may warm local waterways.
+Risk of accidents (e.g., Chernobyl 1986, Fukushima 2011) which can release radioactive materials into the environment.
+4. Nuclear waste
+Nuclear reactions produce radioactive waste with different levels of radioactivity:
+Low-level waste (e.g., protective clothing, tools): decays within decades.
+Intermediate-level waste (e.g., parts of reactors): requires shielding for centuries.
+High-level waste (e.g., spent fuel rods): remains hazardous for tens of thousands of years.
+Waste must be stored in secure, shielded locations. Long-term disposal sites are often deep underground (geological repositories).
+
+
+5. Decommissioning and clean-up
+Once a nuclear power plant reaches the end of its life (typically 40–60 years), it must be safely decommissioned.
+Decommissioning is expensive and can take decades.
+Clean-up of contaminated areas (e.g., after accidents) can take many years and large sums of money.
+Balancing benefits and environmental impacts
+Nuclear energy produces very low carbon emissions during operation, making it attractive as part of efforts to reduce climate change. However, the issues of radioactive waste, accident risk, and mining impacts must be managed through strict regulation, careful site selection, and ongoing research into safer reactors.
+Comprehension Questions
+1. What raw material is used to fuel most nuclear power stations?
+2. List two environmental impacts of mining uranium.
+3. Why are nuclear power stations considered low-emission during operation?
+4. Name two historic nuclear accidents and give the year each occurred.
+5. What are the three main categories of nuclear waste?
+6. Why is high-level nuclear waste a long-term environmental concern?
+7. What is meant by decommissioning a nuclear power station?
+Analysis Questions
+1. Compare the environmental impacts of nuclear power with those of coal-fired power.
+2. Why is the management of high-level nuclear waste one of the most serious environmental challenges of nuclear power?
+3. Evaluate whether the low greenhouse gas emissions of nuclear power outweigh its other environmental risks.
+4. Why must nuclear power stations be located carefully?
+Research Questions
+1. Research the Chernobyl or Fukushima accident and outline the short-term and long-term environmental impacts.
+2. Investigate how different countries manage their nuclear waste and compare their approaches.
+
+6.5 Reactions – in Context
+6.5.1 Investigate a chemical or nuclear reaction used in industry to produce an important product
+
+Reactions in industry
+Chemical and nuclear reactions are used in industry to produce many of the products we use every day. Some are produced on a very large scale (e.g., ammonia for fertilisers, steel, plastics, electricity), while others are produced in smaller amounts for specialised uses (e.g., medical radioisotopes, pharmaceuticals).
+Why study industrial reactions?
+To understand how important products (food, medicine, energy, materials) are made.
+To evaluate the impact of industrial reactions on society and the environment.
+To see how scientific knowledge is applied to solve real-world problems.
+To make informed decisions as citizens and consumers.
+Examples of important industrial reactions
+1. The Haber process (chemical)
+Produces ammonia (NH₃) from nitrogen and hydrogen: N₂ + 3H₂ → 2NH₃
+Ammonia is used to make fertilisers that feed much of the world’s population.
+Requires high pressure, high temperature, and an iron catalyst.
+2. Production of sulfuric acid (chemical)
+One of the most widely used industrial chemicals, known as ‘the king of chemicals’.
+Used in fertilisers, detergents, car batteries, mining, and many other processes.
+3. Iron and steel production (chemical)
+Iron is produced in a blast furnace from iron ore, coke, and limestone.
+Steel is produced by adjusting the carbon content of iron and adding other metals.
+Used in construction, vehicles, appliances and tools.
+4. Production of polyethylene (chemical)
+Ethylene molecules (C₂H₄) join together to form long polymer chains.
+Used in plastic bags, bottles, and containers.
+5. Electricity from nuclear fission (nuclear)
+Uranium-235 undergoes fission in a controlled chain reaction to produce heat.
+Heat is used to generate steam that drives turbines and produces electricity.
+Low greenhouse gas emissions but produces radioactive waste.
+6. Medical radioisotope production (nuclear)
+Technetium-99m is produced from the decay of molybdenum-99 in nuclear reactors.
+Used in millions of medical scans each year around the world.
+Factors to evaluate for any industrial reaction
+Raw materials used and their availability.
+Energy required and the source of that energy.
+Conditions needed (temperature, pressure, catalysts).
+Products and any by-products.
+Economic cost and value of the final product.
+Environmental impacts at every stage.
+Social benefits and considerations.
+Comprehension Questions
+1. Why is it important to study industrial chemical reactions?
+2. What is produced in the Haber process and why is it important?
+3. Why is sulfuric acid called ‘the king of chemicals’?
+4. What raw materials are used to produce iron in a blast furnace?
+5. What is polyethylene used for?
+6. How does nuclear fission produce electricity?
+7. Why is technetium-99m produced in nuclear reactors?
+Analysis Questions
+1. Compare the environmental impact of producing ammonia using the Haber process with the environmental benefit of the fertilisers produced.
+2. Evaluate the importance of iron and steel production to modern society.
+3. Discuss whether nuclear power or a chemical process (e.g., burning coal) is a better way to produce large amounts of electricity.
+4. Why is it important to consider both the benefits and environmental impacts of industrial reactions?
+Research Questions
+1. Choose one industrial chemical or nuclear reaction (e.g., Haber process, sulfuric acid production, nuclear power, medical radioisotopes) and prepare a research report covering: the reaction equation, raw materials, conditions, products and by-products, industrial uses, environmental impacts, and societal benefits.
+2. Investigate an Australian industrial process that involves a chemical or nuclear reaction and describe its economic and environmental significance.
+3. Research a recent innovation in ‘green chemistry’ that reduces the environmental impact of an industrial reaction.
+
+Activity 1: Industrial Reaction Research Task
+Task
+Produce a short scientific report (1–2 pages) on an industrial chemical or nuclear reaction of your choice. Your report must include:
+1. The name of the reaction and the product(s) it produces.
+2. A balanced chemical or nuclear equation.
+3. The raw materials used and where they come from.
+4. The conditions needed (temperature, pressure, catalyst, etc.).
+5. The industrial uses of the product.
+6. An evaluation of the environmental impacts at each stage (mining, production, waste).
+7. An evaluation of the societal benefits and considerations.
+8. Your conclusion on whether the benefits of this reaction outweigh its environmental and social costs.
+
+Activity 2: Class Debate
+Instructions
+Divide the class into groups. Each group is assigned one industrial reaction (e.g., the Haber process, nuclear power, steel making, plastic production).
+1. Each group researches the benefits and drawbacks of their assigned reaction.
+2. Groups present arguments for and against the use of their process.
+3. The class debates: ‘Which industrial reaction is most important for modern society, and which has the most significant environmental impact?’
+4. Vote as a class on which reaction offers the best balance of benefits and drawbacks.
+
