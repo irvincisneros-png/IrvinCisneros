@@ -112,6 +112,61 @@ function Callout({ type = 'note', title, children }) {
   );
 }
 
+// Worked-example case study — a structured, pre-completed investigation block
+function CaseStudy({ number, title, scenario, observation, data, analysis, children }) {
+  return (
+    <div className="case-study">
+      <div className="case-head">
+        <span className="case-num">Case {number}</span>
+        <h3 className="case-title">{title}</h3>
+      </div>
+      {scenario && (
+        <div className="case-block">
+          <div className="case-label">Scenario</div>
+          <div className="case-body">{scenario}</div>
+        </div>
+      )}
+      {observation && (
+        <div className="case-block">
+          <div className="case-label">Observations</div>
+          <div className="case-body">{observation}</div>
+        </div>
+      )}
+      {data && (
+        <div className="case-block">
+          <div className="case-label">Results</div>
+          <div className="case-body">{data}</div>
+        </div>
+      )}
+      {analysis && (
+        <div className="case-block analysis">
+          <div className="case-label">Analysis</div>
+          <div className="case-body">{analysis}</div>
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
+// Simple bar chart for comparing numeric values
+function BarCompare({ items, unit = 'g', max }) {
+  const vmax = max || Math.max(...items.map(i => i.value)) * 1.1;
+  return (
+    <div className="bar-compare">
+      {items.map((it, i) => (
+        <div key={i} className="bar-row">
+          <div className="bar-label">{it.label}</div>
+          <div className="bar-track">
+            <div className="bar-fill" style={{ width: (it.value / vmax * 100) + '%', background: it.color || 'var(--blue)' }} />
+            <span className="bar-value">{it.value.toFixed(it.decimals ?? 2)} {unit}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Chapter header
 function ChapterHeader({ chapter }) {
   return (
@@ -123,12 +178,20 @@ function ChapterHeader({ chapter }) {
   );
 }
 
-// Section heading
+// Section heading — shows number, full dot-point syllabus text, and our short title
 function SectionHead({ id, title }) {
+  const section = FLAT_SECTIONS.find(s => s.id === id);
+  const syllabus = section?.syllabus;
   return (
     <>
       <span className="section-num">§ {id}</span>
       <h2 className="section-title">{title}</h2>
+      {syllabus && (
+        <div className="syllabus-ref">
+          <span className="syllabus-tag">Syllabus {id}</span>
+          <span className="syllabus-text">{syllabus}</span>
+        </div>
+      )}
     </>
   );
 }
@@ -230,5 +293,5 @@ function TweaksPanel({ tweaks, setTweaks }) {
 Object.assign(window, {
   useProgress, useQuizScores, useRoute,
   Sidebar, Callout, ChapterHeader, SectionHead, Interactive, SectionFooter,
-  Eq, FactCard, TweaksPanel,
+  Eq, FactCard, TweaksPanel, CaseStudy, BarCompare,
 });

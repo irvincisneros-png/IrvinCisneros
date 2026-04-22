@@ -11,9 +11,9 @@ const COURSE = {
       hue: "var(--ch-61)",
       blurb: "Mass is never created or destroyed — atoms are simply rearranged.",
       sections: [
-        { id: "6.1.1", title: "The law of conservation of mass" },
-        { id: "6.1.2", title: "Practical: demonstrate conservation of mass" },
-        { id: "6.1.3", title: "Mass conservation in closed systems" },
+        { id: "6.1.1", title: "The law of conservation of mass", syllabus: "Explain the meaning of the law of conservation of mass" },
+        { id: "6.1.2", title: "Practical: demonstrate conservation of mass", syllabus: "Conduct a practical investigation to demonstrate the law of conservation of mass in a chemical reaction" },
+        { id: "6.1.3", title: "Mass conservation in closed systems", syllabus: "Investigate and explain how mass is conserved in closed systems" },
       ],
     },
     {
@@ -23,12 +23,12 @@ const COURSE = {
       hue: "var(--ch-62)",
       blurb: "Naming compounds, balancing equations, and classifying reactions.",
       sections: [
-        { id: "6.2.1", title: "IUPAC naming & chemical formulae" },
-        { id: "6.2.2", title: "Representing and balancing equations" },
-        { id: "6.2.3", title: "Modelling atoms in reactions" },
-        { id: "6.2.4", title: "Synthesis, decomposition, displacement, neutralisation" },
-        { id: "6.2.5", title: "pH and common substances" },
-        { id: "6.2.6", title: "Tracking pH during neutralisation" },
+        { id: "6.2.1", title: "IUPAC naming & chemical formulae", syllabus: "Use IUPAC naming conventions to construct the chemical formula for common ionic and covalent compounds" },
+        { id: "6.2.2", title: "Representing and balancing equations", syllabus: "Represent chemical reactions, by predicting products and writing word and balanced chemical equations with states, as they are encountered" },
+        { id: "6.2.3", title: "Modelling atoms in reactions", syllabus: "Model simple chemical reactions to show that atoms are rearranged and mass is conserved during a reaction" },
+        { id: "6.2.4", title: "Synthesis, decomposition, displacement, neutralisation", syllabus: "Determine the features of reactions by conducting synthesis, decomposition, displacement and neutralisation reactions" },
+        { id: "6.2.5", title: "pH and common substances", syllabus: "Identify pH as the measure of acidity and compare the pH of a range of common substances to the pH of pure water" },
+        { id: "6.2.6", title: "Tracking pH during neutralisation", syllabus: "Use pH indicators or meters to measure the pH change of neutralisation reactions" },
       ],
     },
     {
@@ -38,8 +38,8 @@ const COURSE = {
       hue: "var(--ch-63)",
       blurb: "Concentration, surface area, temperature and catalysts.",
       sections: [
-        { id: "6.3.1", title: "Factors affecting reaction rate" },
-        { id: "6.3.2", title: "Designing a scientific investigation" },
+        { id: "6.3.1", title: "Factors affecting reaction rate", syllabus: "Investigate and explain how concentration, surface area, temperature and catalysts affect the rate of reactions" },
+        { id: "6.3.2", title: "Designing a scientific investigation", syllabus: "Conduct a practical investigation to test a measurable hypothesis, with a cause-and-effect relationship, that predicts changes to the rate of a chemical reaction, and graph data that communicate findings" },
       ],
     },
     {
@@ -49,13 +49,13 @@ const COURSE = {
       hue: "var(--ch-64)",
       blurb: "From the Big Bang to half-lives and fission/fusion.",
       sections: [
-        { id: "6.4.1", title: "Formation of the first elements" },
-        { id: "6.4.2", title: "Conditions for nuclear instability" },
-        { id: "6.4.3", title: "Alpha and beta nuclear reactions" },
-        { id: "6.4.4", title: "Half-life" },
-        { id: "6.4.5", title: "Radioisotopes in society" },
-        { id: "6.4.6", title: "Fission and fusion" },
-        { id: "6.4.7", title: "Environmental impact of nuclear reactions" },
+        { id: "6.4.1", title: "Formation of the first elements", syllabus: "Outline how the first elements were formed after the Big Bang" },
+        { id: "6.4.2", title: "Conditions for nuclear instability", syllabus: "Describe the conditions that cause a nucleus to be unstable" },
+        { id: "6.4.3", title: "Alpha and beta nuclear reactions", syllabus: "Represent alpha and beta reactions as nuclear reactions" },
+        { id: "6.4.4", title: "Half-life", syllabus: "Identify that the half-life of a radioactive isotope is the time taken for half of the atoms in a sample to undergo radioactive decay" },
+        { id: "6.4.5", title: "Radioisotopes in society", syllabus: "Evaluate the societal benefits and considerations of using radioisotopes in medicine, industry and environmental monitoring" },
+        { id: "6.4.6", title: "Fission and fusion", syllabus: "Describe nuclear fission and nuclear fusion" },
+        { id: "6.4.7", title: "Environmental impact of nuclear reactions", syllabus: "Outline the impacts on the environment of nuclear reactions, including the raw materials used, the various stages of production and nuclear waste" },
       ],
     },
     {
@@ -65,7 +65,7 @@ const COURSE = {
       hue: "var(--ch-65)",
       blurb: "Industrial applications of chemical and nuclear reactions.",
       sections: [
-        { id: "6.5.1", title: "Industrial reactions case study" },
+        { id: "6.5.1", title: "Industrial reactions case study", syllabus: "Investigate a chemical or nuclear reaction used in industry to produce an important product" },
       ],
     },
   ],

@@ -46,57 +46,96 @@ function Section_6_1_1({ nav, done, toggle, scores, setScores }) {
 
 function Section_6_1_2({ nav, done, toggle, scores, setScores }) {
   const questions = [
-    { q: "Which type of reaction is best suited for demonstrating conservation of mass in an open container?", options: ["Combustion of paper", "A precipitation reaction with no gas", "Metal burning in air", "Any reaction producing CO₂"], correct: 1, explain: "Precipitation reactions don't release or absorb gas, so mass is easy to track." },
-    { q: "Why is it important to seal the flask during this practical?", options: ["To make the reaction faster", "To keep the temperature constant", "To prevent gases entering or leaving, so all matter is weighed", "To stop the reaction"], correct: 2, explain: "Sealing prevents gas exchange, so nothing enters or escapes the system." },
-    { q: "What precipitate forms in the lead(II) nitrate + potassium iodide reaction?", options: ["White potassium nitrate", "Yellow lead iodide", "Blue copper iodide", "Black lead oxide"], correct: 1, explain: "A bright yellow precipitate of PbI₂ forms." },
+    { q: "In Case 1, why did the sealed flask's mass stay the same after mixing?", options: ["No reaction occurred", "The precipitate weighs the same as the reactants combined — every atom stayed inside", "Lead iodide is weightless", "The balance drifted"], correct: 1, explain: "The reaction happened inside a sealed container so no atoms could enter or leave. Mass before = mass after." },
+    { q: "In Case 2 (open beaker), the mass decreased by 0.46 g. What escaped?", options: ["Water vapour", "Carbon dioxide gas", "Sodium ions", "Vinegar fumes only"], correct: 1, explain: "CO₂(g) is produced and escapes into the atmosphere, so the balance no longer sees its mass." },
+    { q: "If Case 2 were repeated in a sealed bottle, what would you expect?", options: ["An even bigger mass loss", "Mass to stay the same within error", "Mass to increase", "The reaction would not occur"], correct: 1, explain: "Sealing traps the CO₂. Total mass is conserved because all atoms stay inside." },
+    { q: "Which reaction from the cases is best for demonstrating conservation of mass in an open classroom?", options: ["Baking soda + vinegar in an open beaker", "Pb(NO₃)₂ + KI precipitation (no gas)", "Burning magnesium ribbon", "Combustion of ethanol"], correct: 1, explain: "Precipitation reactions don't release or absorb gas, so every product is captured in the flask." },
+    { q: "What is the best conclusion from both cases taken together?", options: ["Mass is only conserved sometimes", "Mass is always conserved, but gases can hide this in open systems", "Precipitation reactions don't obey the law", "The balance was faulty in Case 2"], correct: 1, explain: "Mass is always conserved. In open systems, escaping gas can make it look like mass changed." },
+    { q: "A student claims Case 2 disproves the law of conservation of mass. Are they correct?", options: ["Yes — mass clearly decreased", "No — the 'missing' mass left as gas; if we captured it, total mass would balance", "Yes, but only for acid–base reactions", "No — the reaction didn't finish"], correct: 1, explain: "The law still holds. The missing 0.46 g is the mass of CO₂ gas that escaped — it wasn't destroyed." },
   ];
+
+  const case1Results = [
+    { label: 'Before reaction', value: 164.82, color: 'var(--blue)' },
+    { label: 'After reaction', value: 164.81, color: 'var(--green)' },
+  ];
+  const case2Results = [
+    { label: 'Before reaction', value: 82.54, color: 'var(--blue)' },
+    { label: 'After reaction', value: 82.08, color: 'var(--red)' },
+  ];
+
   return (
     <>
       <SectionHead id="6.1.2" title="Practical: demonstrate conservation of mass" />
-      <p>To demonstrate the law, measure the mass of reactants <em>before</em> a reaction and compare with the mass of products <em>after</em>. If done carefully, the total mass should stay the same within experimental error.</p>
+      <p>Below are two worked examples from a Year 10 lab. In each case, the apparatus was weighed before and after the reaction. Read the setup, study the data, then answer the comprehension questions.</p>
 
-      <Callout type="exp" title="Aim">
-        To demonstrate the law of conservation of mass by measuring the mass of reactants and products in a sealed chemical reaction.
+      <CaseStudy
+        number="1"
+        title="Sealed precipitation — lead(II) nitrate + potassium iodide"
+        scenario={
+          <>
+            <p>A student added 10.0 mL of lead(II) nitrate solution to a conical flask, then carefully lowered a small test tube containing 5.0 mL of potassium iodide solution into the flask — without letting the liquids mix. The flask was sealed with a rubber stopper and weighed on an electronic balance.</p>
+            <p>The student then tilted the flask to mix the two solutions and re-weighed.</p>
+            <Eq block>Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)</Eq>
+          </>
+        }
+        observation={
+          <p>On mixing, a <strong>bright yellow precipitate</strong> of lead(II) iodide formed immediately. The solution became cloudy, and after about 30 seconds the precipitate began to settle at the bottom of the flask. The stopper remained sealed throughout.</p>
+        }
+        data={
+          <>
+            <BarCompare items={case1Results} unit="g" />
+            <table className="notebook" style={{ marginTop: 14 }}>
+              <thead><tr><th>Measurement</th><th>Mass (g)</th></tr></thead>
+              <tbody>
+                <tr><td>Flask + stopper + both solutions (before)</td><td className="mono">164.82</td></tr>
+                <tr><td>Flask + stopper + products (after)</td><td className="mono">164.81</td></tr>
+                <tr><td><strong>Difference</strong></td><td className="mono">−0.01 g (≈ 0.006%)</td></tr>
+              </tbody>
+            </table>
+          </>
+        }
+        analysis={
+          <p>The mass change is <strong>0.01 g</strong>, well within the ±0.01 g precision of the balance. This supports the law of conservation of mass: every atom that entered the reaction is still inside the sealed flask, just rearranged into new products (PbI₂ precipitate + KNO₃ solution).</p>
+        }
+      />
+
+      <CaseStudy
+        number="2"
+        title="Open combustion-style — baking soda + vinegar in an uncovered beaker"
+        scenario={
+          <>
+            <p>The same student placed an <strong>open</strong> 100 mL beaker on the balance. They poured 30.0 mL of vinegar into it, then added 3.0 g of sodium bicarbonate (baking soda). The reaction produced vigorous fizzing. The student re-weighed the beaker once the fizzing had stopped.</p>
+            <Eq block>NaHCO₃(s) + CH₃COOH(aq) → NaCH₃COO(aq) + H₂O(l) + CO₂(g)</Eq>
+          </>
+        }
+        observation={
+          <p>Immediate, vigorous fizzing as colourless <strong>carbon dioxide gas</strong> bubbled out of the beaker and into the air. The bubbling stopped after ~45 seconds. A clear, colourless solution was left behind.</p>
+        }
+        data={
+          <>
+            <BarCompare items={case2Results} unit="g" />
+            <table className="notebook" style={{ marginTop: 14 }}>
+              <thead><tr><th>Measurement</th><th>Mass (g)</th></tr></thead>
+              <tbody>
+                <tr><td>Beaker + vinegar + baking soda (before)</td><td className="mono">82.54</td></tr>
+                <tr><td>Beaker + remaining solution (after)</td><td className="mono">82.08</td></tr>
+                <tr><td><strong>Difference</strong></td><td className="mono" style={{ color: 'var(--red)' }}>−0.46 g</td></tr>
+              </tbody>
+            </table>
+          </>
+        }
+        analysis={
+          <p>The mass dropped by <strong>0.46 g</strong> — far larger than balance error. But mass is <em>still</em> conserved: the 0.46 g left as CO₂ gas escaping into the room. If the same reaction were run in a sealed bottle, the balance would read the same before and after because the CO₂ would be trapped inside.</p>
+        }
+      />
+
+      <Callout type="key" title="Comparing the two cases">
+        <ul style={{ margin: '6px 0 0' }}>
+          <li><strong>Case 1</strong> used a closed system with no gaseous product → mass unchanged → the law is <em>visibly</em> obeyed.</li>
+          <li><strong>Case 2</strong> used an open system that produces a gas → mass appeared to drop → the law is <em>still</em> obeyed, but some mass left as gas.</li>
+          <li>To demonstrate conservation of mass <em>clearly</em>, either pick a reaction with no gas, or seal the container.</li>
+        </ul>
       </Callout>
-
-      <h3>Materials</h3>
-      <ul>
-        <li>Conical flask with stopper</li>
-        <li>Small test tube</li>
-        <li>Lead(II) nitrate solution</li>
-        <li>Potassium iodide solution</li>
-        <li>Electronic balance</li>
-        <li>Safety goggles and gloves</li>
-      </ul>
-
-      <h3>Procedure</h3>
-      <ol>
-        <li>Put on safety goggles and gloves.</li>
-        <li>Pour ~10 mL of lead(II) nitrate into the conical flask.</li>
-        <li>Pour ~5 mL of potassium iodide into the small test tube.</li>
-        <li>Lower the test tube into the flask without mixing the liquids.</li>
-        <li>Seal the flask with the stopper.</li>
-        <li>Weigh the whole apparatus. Record the mass.</li>
-        <li>Tilt the flask so the solutions mix — a yellow precipitate forms.</li>
-        <li>Re-weigh and record.</li>
-        <li>Compare before and after.</li>
-      </ol>
-
-      <Eq block>Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)</Eq>
-
-      <Callout type="warn" title="Safety">
-        Lead compounds are toxic. Wear gloves, handle with care, and dispose of waste in a labelled heavy-metals container — never down the sink.
-      </Callout>
-
-      <h3>Results table</h3>
-      <table className="notebook">
-        <thead><tr><th>Measurement</th><th>Mass</th></tr></thead>
-        <tbody>
-          <tr><td>Mass before reaction</td><td>_________ g</td></tr>
-          <tr><td>Mass after reaction</td><td>_________ g</td></tr>
-          <tr><td>Difference</td><td>_________ g</td></tr>
-        </tbody>
-      </table>
 
       <Quiz sectionId="6.1.2" questions={questions} setScores={setScores} scores={scores} />
       <SectionFooter sectionId="6.1.2" done={done} toggle={toggle} nav={nav} />
